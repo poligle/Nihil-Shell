@@ -113,7 +113,7 @@ Column {
 
             width: root.width
             height: 54
-            radius: 14
+            radius: 10
             color: root.current === index || area.containsMouse ? Tokens.raised : "transparent"
 
             MouseArea {

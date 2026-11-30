@@ -97,22 +97,21 @@ Item {
 
         spacing: 12
 
+        CircleButton {
+            visible: row.glyphLabel !== ""
+            size: 28
+            bare: true
+            glyphSize: 16
+            glyph: row.glyph
+            label: row.glyphLabel
+            onClicked: row.glyphClicked()
+        }
+
         Ico {
-            Layout.preferredWidth: 22
+            visible: row.glyphLabel === ""
+            Layout.preferredWidth: 28
             glyph: row.glyph
             color: row.muted ? Tokens.muted : Tokens.dim
-
-            MouseArea {
-                anchors.fill: parent
-                anchors.margins: -6
-                enabled: row.glyphLabel !== ""
-                cursorShape: Qt.PointingHandCursor
-                onClicked: row.glyphClicked()
-
-                Accessible.role: Accessible.Button
-                Accessible.name: row.glyphLabel
-                Accessible.onPressAction: row.glyphClicked()
-            }
         }
 
         SegSlider {
@@ -452,8 +451,6 @@ Item {
                     text: Machine.statusTitle
                     wrong: Machine.phase === "failed"
                     color: Tokens.ink
-                    font.family: Tokens.fontSans
-                    font.pixelSize: 13
                 }
 
                 Label {
@@ -509,9 +506,9 @@ Item {
 
             CircleButton { glyph: Icons.lock; label: Lang.actLock; onClicked: { Drawers.close(); Quickshell.execDetached([Config.cmd.lock]); } }
             CircleButton { glyph: Icons.sleep; label: Lang.actSuspend; onClicked: { Drawers.close(); Quickshell.execDetached([Config.cmd.systemctl, "suspend"]); } }
-            CircleButton { glyph: Icons.logout; label: Lang.actLogout; filled: root.armed === "logout"; onClicked: root.session("logout", [Config.cmd.uwsm, "stop"]) }
-            CircleButton { glyph: Icons.restart; label: Lang.actReboot; filled: root.armed === "reboot"; onClicked: root.session("reboot", [Config.cmd.systemctl, "reboot"]) }
-            CircleButton { glyph: Icons.power; label: Lang.actPowerOff; danger: true; filled: root.armed === "power"; onClicked: root.session("power", [Config.cmd.powerOff]) }
+            CircleButton { glyph: Icons.logout; label: Lang.actLogout; danger: root.armed === "logout"; onClicked: root.session("logout", [Config.cmd.uwsm, "stop"]) }
+            CircleButton { glyph: Icons.restart; label: Lang.actReboot; danger: root.armed === "reboot"; onClicked: root.session("reboot", [Config.cmd.systemctl, "reboot"]) }
+            CircleButton { glyph: Icons.power; label: Lang.actPowerOff; danger: root.armed === "power"; onClicked: root.session("power", [Config.cmd.powerOff]) }
 
             Item { Layout.fillWidth: true }
 

@@ -1040,14 +1040,14 @@ Scope {
                         }
 
                         CircleButton {
-                            size: 26
+                            size: 28
                             glyph: Icons.plus
                             label: Lang.noteAnother
                             onClicked: root.noteBeside(noteCard)
                         }
 
                         CircleButton {
-                            size: 26
+                            size: 28
                             glyph: Icons.pencil
                             label: Lang.noteWrite
                             onClicked: root.write(noteCard.modelData)
@@ -1374,7 +1374,7 @@ Scope {
                     }
 
                     CircleButton {
-                        size: 26
+                        size: 28
                         glyph: Icons.check
                         label: Lang.noteDone
                         onClicked: root.written()

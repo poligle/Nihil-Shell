@@ -30,7 +30,7 @@ Item {
         { id: "lock", name: Lang.actLock, hint: Lang.hintSession, keys: "lock", glyph: Icons.lock, command: [Config.cmd.lock] },
         { id: "suspend", name: Lang.actSuspend, hint: Lang.hintSystem, keys: "sleep suspend", glyph: Icons.sleep, command: [Config.cmd.systemctl, "suspend"] },
         { id: "reboot", name: Lang.actReboot, hint: Lang.hintSystem, keys: "reboot restart", glyph: Icons.restart, command: [Config.cmd.systemctl, "reboot"], confirm: true },
-        { id: "power", name: Lang.actPowerOff, hint: Lang.hintSystem, keys: "power off shutdown", glyph: Icons.power, command: [Config.cmd.powerOff], confirm: true, danger: true },
+        { id: "power", name: Lang.actPowerOff, hint: Lang.hintSystem, keys: "power off shutdown", glyph: Icons.power, command: [Config.cmd.powerOff], confirm: true },
         { id: "logout", name: Lang.actLogout, hint: Lang.hintSession, keys: "logout exit", glyph: Icons.logout, command: [Config.cmd.uwsm, "stop"], confirm: true },
         { id: "next", name: Lang.actNextWallpaper, hint: Lang.hintWallpaper, keys: "wallpaper next", glyph: Icons.image, command: [Config.cmd.wallpaper, "next"] },
         { id: "prev", name: Lang.actPrevWallpaper, hint: Lang.hintWallpaper, keys: "wallpaper previous", glyph: Icons.image, command: [Config.cmd.wallpaper, "prev"] },
@@ -371,52 +371,26 @@ Item {
         boundsBehavior: Flickable.StopAtBounds
         highlightMoveDuration: 0
 
-        delegate: Surface {
+        delegate: ListRow {
             id: row
 
             required property var modelData
             required property int index
 
-            readonly property bool selected: ListView.isCurrentItem
             readonly property bool isArmed: root.armed === modelData.id
 
             width: list.width
-            height: 44
-            radius: 14
-            color: isArmed ? Tokens.interrupt : (selected ? Tokens.raised : "transparent")
-
-            Ico {
-                id: glyph
-                anchors.left: parent.left
-                anchors.leftMargin: 16
-                anchors.verticalCenter: parent.verticalCenter
-                glyph: row.modelData.glyph
-                color: row.isArmed ? Tokens.ink : (row.modelData.danger ? Tokens.interrupt : (row.selected ? Tokens.ink : Tokens.dim))
+            activeFocusOnTab: false
+            glyph: modelData.glyph
+            title: modelData.name
+            detail: isArmed ? Lang.confirmAgain : modelData.hint
+            chosen: ListView.isCurrentItem
+            danger: isArmed
+            onHoveredChanged: {
+                if (hovered)
+                    list.currentIndex = index;
             }
-
-            Txt {
-                anchors.left: glyph.right
-                anchors.leftMargin: 14
-                anchors.verticalCenter: parent.verticalCenter
-                text: row.modelData.name
-                color: row.selected || row.isArmed ? Tokens.ink : Tokens.dim
-            }
-
-            Label {
-                anchors.right: parent.right
-                anchors.rightMargin: 16
-                anchors.verticalCenter: parent.verticalCenter
-                text: row.isArmed ? Lang.confirmAgain : row.modelData.hint
-                color: row.isArmed ? Tokens.ink : Tokens.muted
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onEntered: list.currentIndex = row.index
-                onClicked: root.runAction(row.modelData)
-            }
+            onClicked: root.runAction(modelData)
         }
     }
 

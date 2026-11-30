@@ -144,6 +144,7 @@
 		niloHintFailed = "[Enter] Reintentar|Borra el [?] para volver|[Esc] Cerrar";
 		niloHintConfirm = "[Enter] [Enter] Confirmar|[Esc] Cancelar";
 		niloHintIntro = "[Enter] Seguir|[↑↓] Elegir|[Espacio] Marcar|[Esc] Cerrar";
+		niloHintIntroBack = "[Enter] Seguir|[↑↓] Elegir|[Espacio] Marcar|[Esc] Volver";
 		niloHintSettings = "[↑↓] Elegir|[Espacio] Marcar|[Esc] Volver";
 		niloHintAuthorize = "[Espacio] o [Enter] Autorizar|[Esc] Cancelar";
 		niloOff = "Nilo está apagado";
@@ -1000,6 +1001,7 @@
 		niloHintFailed = "[Enter] Retry|Delete the [?] to go back|[Esc] Close";
 		niloHintConfirm = "[Enter] [Enter] Confirm|[Esc] Cancel";
 		niloHintIntro = "[Enter] Next|[↑↓] Choose|[Space] Toggle|[Esc] Close";
+		niloHintIntroBack = "[Enter] Next|[↑↓] Choose|[Space] Toggle|[Esc] Back";
 		niloHintSettings = "[↑↓] Choose|[Space] Toggle|[Esc] Back";
 		niloHintAuthorize = "[Space] or [Enter] Authorise|[Esc] Cancel";
 		niloOff = "Nilo is off";

@@ -81,20 +81,18 @@ Surface {
                 text: root.notification?.appName || Lang.notice
             }
 
-            Ico {
-                glyph: Icons.close
-                font.pixelSize: 14
-                color: closeArea.containsMouse ? Tokens.ink : Tokens.muted
+            // As tall as the line it closes: the button reaches past it.
+            Item {
+                Layout.preferredWidth: 14
+                Layout.preferredHeight: 14
 
-                MouseArea {
-                    id: closeArea
-                    anchors.fill: parent
-                    anchors.margins: -6
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    Accessible.role: Accessible.Button
-                    Accessible.name: Lang.dismiss
-                    Accessible.onPressAction: root.notification.dismiss()
+                CircleButton {
+                    anchors.centerIn: parent
+                    size: 28
+                    bare: true
+                    glyphSize: 14
+                    glyph: Icons.close
+                    label: Lang.dismiss
                     onClicked: root.notification.dismiss()
                 }
             }

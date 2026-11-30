@@ -295,8 +295,6 @@ Item {
                 text: Machine.statusTitle
                 wrong: Machine.phase === "failed"
                 color: Tokens.ink
-                font.family: Tokens.fontSans
-                font.pixelSize: 14
             }
 
             Label {
@@ -316,22 +314,12 @@ Item {
         anchors.margins: 28
         height: 44
 
-        Row {
+        Steps {
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 8
-
-            Repeater {
-                model: root.steps.length
-
-                Rectangle {
-                    required property int index
-
-                    width: 6
-                    height: 6
-                    radius: 3
-                    color: index === root.step ? Tokens.ink : index < root.step ? Tokens.dim : Tokens.off
-                }
-            }
+            count: root.steps.length
+            current: root.step
+            clickable: !Machine.busy && !root.applied
+            onPicked: index => root.step = index
         }
 
         RowLayout {

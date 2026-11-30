@@ -265,9 +265,9 @@ Item {
     Row {
         anchors.right: parent.right
         anchors.top: parent.top
-        anchors.rightMargin: 12
-        anchors.topMargin: 9
-        spacing: 10
+        anchors.rightMargin: 6
+        anchors.topMargin: 4
+        spacing: 0
         opacity: root.over ? 1 : 0
 
         Behavior on opacity { NumberAnimation { duration: Tokens.animFast } }
@@ -277,26 +277,20 @@ Item {
         Repeater {
             model: root.has ? root.actions : ["paste"]
 
-            Ico {
+            // Shown with the box under the pointer or focused, whose Enter does the first: Tab
+            // stays with the box.
+            CircleButton {
                 id: key
 
                 required property string modelData
 
+                activeFocusOnTab: false
+                size: 28
+                bare: true
+                glyphSize: 15
                 glyph: key.modelData === "paste" ? Icons.paste : root.glyphOf(key.modelData)
-                color: hit.containsMouse ? (key.modelData === "clear" ? Tokens.interrupt : Tokens.ink) : Tokens.dim
-                font.pixelSize: 15
-
-                MouseArea {
-                    id: hit
-                    anchors.fill: parent
-                    anchors.margins: -5
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    Accessible.role: Accessible.Button
-                    Accessible.name: ({ copy: Lang.vectorCopy, save: Lang.vectorSave, open: Lang.vectorOpen, clear: Lang.vectorRemove, paste: Lang.vectorPaste })[key.modelData] ?? ""
-                    Accessible.onPressAction: key.modelData === "paste" ? Vector.send("") : Vector.act(key.modelData)
-                    onClicked: key.modelData === "paste" ? Vector.send("") : Vector.act(key.modelData)
-                }
+                label: ({ copy: Lang.vectorCopy, save: Lang.vectorSave, open: Lang.vectorOpen, clear: Lang.vectorRemove, paste: Lang.vectorPaste })[key.modelData] ?? ""
+                onClicked: key.modelData === "paste" ? Vector.send("") : Vector.act(key.modelData)
             }
         }
     }

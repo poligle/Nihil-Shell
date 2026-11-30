@@ -91,7 +91,6 @@ Flickable {
                     visible: Clipboard.enabled
                     glyph: Icons.broom
                     label: Lang.cfgClipboardWipe
-                    size: 30
                     onClicked: Clipboard.wipe()
                 }
             }

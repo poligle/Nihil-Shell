@@ -144,7 +144,7 @@ Flickable {
                 Surface {
                     anchors.fill: parent
                     radius: 10
-                    color: area.hovered ? Tokens.surface : "transparent"
+                    color: area.hovered ? Tokens.raised : "transparent"
                 }
 
                 HoverHandler {
@@ -152,7 +152,7 @@ Flickable {
                 }
 
                 Txt {
-                    x: 14
+                    x: 16
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - x - seen.width - forget.width - (air.visible ? air.width + 8 : 0) - 48
                     text: device.modelData.name

@@ -21,9 +21,17 @@ Item {
             .map(part => /^space$/i.test(part) ? Lang.keySpace : Case.key(part));
     }
 
+    // Escape takes back what's being asked, or goes back a page, as the welcome does; on the first,
+    // it closes.
     function back(): bool {
-        if (!asking) return false;
-        access.asking = "";
+        if (asking) {
+            access.asking = "";
+            return true;
+        }
+        if (page === 0) return false;
+        page--;
+        models.current = -1;
+        access.current = -1;
         return true;
     }
 
@@ -271,33 +279,13 @@ Item {
         width: root.column
         height: 40
 
-        Row {
+        Steps {
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 6
-
-            Repeater {
-                model: root.pages
-
-                Rectangle {
-                    required property int index
-                    width: index === root.page ? 18 : 6
-                    height: 6
-                    radius: 3
-                    color: index === root.page ? Tokens.ink : index < root.page ? Tokens.dim : Tokens.off
-
-                    Behavior on width { NumberAnimation { duration: Tokens.animNormal; easing.type: Easing.OutCubic } }
-                    Behavior on color { ColorAnimation { duration: Tokens.animNormal } }
-
-                    MouseArea {
-                        anchors.fill: parent
-                        anchors.margins: -6
-                        enabled: index < root.page
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: root.page = index
-                    }
-                }
-            }
+            count: root.pages
+            current: root.page
+            clickable: true
+            onPicked: index => root.page = index
         }
 
         KeyButton {

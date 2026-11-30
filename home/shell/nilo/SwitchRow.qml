@@ -26,7 +26,7 @@ Item {
 
     Surface {
         anchors.fill: parent
-        radius: 14
+        radius: 10
         color: root.asking || root.current || hover.hovered ? Tokens.raised : "transparent"
         border.width: root.asking ? 1 : 0
         border.color: Tokens.interrupt

@@ -124,7 +124,6 @@ Item {
 
                         MediaKeys {
                             Layout.topMargin: 6
-                            size: 32
                         }
                     }
                 }

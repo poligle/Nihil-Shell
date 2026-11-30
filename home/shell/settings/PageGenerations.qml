@@ -95,12 +95,12 @@ Flickable {
         Surface {
             anchors.fill: parent
             radius: 10
-            color: row.open || area.containsMouse ? Tokens.surface : "transparent"
+            color: row.open || area.containsMouse ? Tokens.raised : "transparent"
         }
 
         Txt {
             id: number
-            x: 14
+            x: 16
             y: 12
             width: 56
             text: row.gen.number
@@ -118,7 +118,7 @@ Flickable {
 
         Txt {
             anchors.right: parent.right
-            anchors.rightMargin: 14
+            anchors.rightMargin: 16
             y: 12
             text: row.mark
             color: row.gen.current ? Tokens.ink : Tokens.muted
@@ -141,9 +141,9 @@ Flickable {
         Loader {
             id: details
             active: row.open
-            x: 70
+            x: 72
             y: 44
-            width: parent.width - x - 14
+            width: parent.width - x - 16
 
             sourceComponent: Column {
                 width: details.width
@@ -232,7 +232,7 @@ Flickable {
                     KeyButton {
                         visible: row.gen.next
                         text: page.armed === "reboot" ? Lang.confirmAgain : Lang.actReboot
-                        accent: page.armed === "reboot"
+                        danger: page.armed === "reboot"
                         onClicked: {
                             if (page.armed === "reboot") {
                                 page.armed = "";

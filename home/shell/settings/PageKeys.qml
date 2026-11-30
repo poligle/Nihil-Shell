@@ -183,7 +183,7 @@ Flickable {
             }
 
             Txt {
-                height: 32
+                height: 36
                 text: "+"
                 color: Tokens.muted
             }
@@ -191,7 +191,6 @@ Flickable {
             // Wide enough for its examples: comma and Space are what's written, not , or a space.
             Field {
                 width: 310
-                height: 32
                 placeholder: Lang.cfgKeyName
                 value: page.key
                 invalid: page.error !== ""
@@ -227,11 +226,11 @@ Flickable {
         Surface {
             anchors.fill: parent
             radius: 10
-            color: row.open || area.containsMouse ? Tokens.surface : "transparent"
+            color: row.open || area.containsMouse ? Tokens.raised : "transparent"
         }
 
         Txt {
-            x: 14
+            x: 16
             y: 12
             text: row.title
             color: row.open ? Tokens.ink : Tokens.dim
@@ -239,7 +238,7 @@ Flickable {
 
         Txt {
             anchors.right: parent.right
-            anchors.rightMargin: 14
+            anchors.rightMargin: 16
             y: 12
             text: row.combo ? Case.keys(row.combo) : Lang.cfgKeyNone
             color: row.combo ? Tokens.ink : Tokens.muted
@@ -260,9 +259,9 @@ Flickable {
         Item {
             id: holder
             visible: row.open
-            x: 14
+            x: 16
             y: 44
-            width: parent.width - 28
+            width: parent.width - 32
             height: childrenRect.height
 
             Loader {
@@ -357,7 +356,6 @@ Flickable {
 
                             Field {
                                 width: 180
-                                height: 32
                                 placeholder: Lang.cfgProgramName
                                 value: page.name
                                 onEdited: text => page.name = text
@@ -365,7 +363,6 @@ Flickable {
 
                             Field {
                                 width: 280
-                                height: 32
                                 placeholder: Lang.cfgProgramExec
                                 value: page.command
                                 onEdited: text => page.command = text

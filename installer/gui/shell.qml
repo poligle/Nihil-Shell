@@ -493,112 +493,32 @@ ShellRoot {
         zoneList.running = true;
     }
 
-    component Option: Item {
+    component Option: ListRow {
         id: option
 
-        property string title: ""
-        property string detail: ""
-        property bool chosen: false
         property bool active: true
 
         signal picked()
 
-        function press(event: var): void {
-            if (option.active && !event.isAutoRepeat)
-                option.picked();
-        }
-
         width: parent ? parent.width : 0
-        implicitHeight: 44
-        opacity: active ? 1 : 0.4
-        activeFocusOnTab: active
+        enabled: active
 
         Accessible.role: Accessible.RadioButton
         Accessible.name: option.detail !== "" ? option.title + ", " + option.detail : option.title
         Accessible.checkable: true
         Accessible.checked: option.chosen
-        Accessible.onPressAction: {
-            if (option.active)
-                option.picked();
-        }
-        Keys.onReturnPressed: event => option.press(event)
-        Keys.onEnterPressed: event => option.press(event)
-        Keys.onSpacePressed: event => option.press(event)
 
-        Surface {
-            anchors.fill: parent
-            radius: 10
-            color: option.chosen || (area.containsMouse && option.active) ? Tokens.surface : "transparent"
-            border.width: 1
-            border.color: option.chosen ? Tokens.line : "transparent"
-        }
-
-        Txt {
-            anchors.left: parent.left
-            anchors.leftMargin: 16
-            anchors.right: info.left
-            anchors.rightMargin: 16
-            anchors.verticalCenter: parent.verticalCenter
-            text: option.title
-            color: option.chosen ? Tokens.ink : Tokens.dim
-        }
-
-        Label {
-            id: info
-            anchors.right: parent.right
-            anchors.rightMargin: 16
-            anchors.verticalCenter: parent.verticalCenter
-            width: Math.min(implicitWidth, option.width * 0.55)
-            horizontalAlignment: Text.AlignRight
-            text: option.detail
-        }
-
-        FocusRing {
-            round: 10
-        }
-
-        MouseArea {
-            id: area
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: option.active ? Qt.PointingHandCursor : Qt.ArrowCursor
-            onClicked: {
-                if (option.active)
-                    option.picked();
-            }
-        }
+        onClicked: option.picked()
     }
 
-    // Only what went wrong has a dot before it, red, as in the shell.
-    component Note: Item {
-        id: note
-
-        property string text: ""
+    // What went wrong, after its red LED, as the shell says it; anything else, in dim.
+    component Note: Alert {
         property bool alarm: false
-        property color tint: alarm ? Tokens.ink : Tokens.dim
 
         width: parent ? parent.width : 0
-        implicitHeight: words.implicitHeight
-
-        Rectangle {
-            visible: note.alarm
-            y: 6
-            width: 6
-            height: 6
-            radius: 3
-            color: Tokens.interrupt
-        }
-
-        Txt {
-            id: words
-            x: note.alarm ? 18 : 0
-            width: note.width - x
-            text: note.text
-            color: note.tint
-            wrapMode: Text.WordWrap
-            elide: Text.ElideNone
-            verticalAlignment: Text.AlignTop
-        }
+        wrong: alarm
+        color: Tokens.dim
+        wrapMode: Text.WordWrap
     }
 
     component Entry: Column {
@@ -865,26 +785,14 @@ ShellRoot {
                 size: 24
             }
 
-            Row {
+            Steps {
                 anchors.right: parent.right
                 anchors.rightMargin: 40
                 anchors.verticalCenter: mark.verticalCenter
-                spacing: 7
-
-                Repeater {
-                    model: 7
-
-                    Rectangle {
-                        required property int index
-
-                        width: 6
-                        height: 6
-                        radius: 3
-                        color: index <= root.page ? Tokens.ink : Tokens.off
-
-                        Behavior on color { ColorAnimation { duration: Tokens.animNormal } }
-                    }
-                }
+                count: root.pages.indexOf("install")
+                current: root.page
+                clickable: root.page < root.pages.indexOf("install")
+                onPicked: index => root.go(index)
             }
 
             Flickable {
@@ -1056,7 +964,6 @@ ShellRoot {
 
                                         KeyButton {
                                             id: connect
-                                            height: 36
                                             accent: true
                                             enabled: !root.joining && root.wifiPassword !== ""
                                             opacity: enabled ? 1 : 0.35
@@ -1077,7 +984,6 @@ ShellRoot {
 
                         KeyButton {
                             visible: !root.online
-                            height: 36
                             enabled: !root.scanning
                             opacity: enabled ? 1 : 0.35
                             text: root.scanning ? root.s("insLooking") : root.s("insLookAgain")
@@ -1399,7 +1305,6 @@ ShellRoot {
                                 KeyButton {
                                     required property var modelData
 
-                                    height: 36
                                     text: root.s("insCheckPart").arg(modelData)
                                     onClicked: Qt.callLater(root.checkFilesystem, modelData)
                                 }
@@ -1407,7 +1312,6 @@ ShellRoot {
 
                             KeyButton {
                                 visible: !root.probing
-                                height: 36
                                 text: root.s("insLookAgain")
                                 onClicked: root.probe()
                             }
@@ -1635,14 +1539,12 @@ ShellRoot {
 
                 KeyButton {
                     visible: root.pageName === "install" && root.failure !== ""
-                    height: 36
                     text: root.s("insTextInstaller")
                     onClicked: root.leave({ next: "text" })
                 }
 
                 KeyButton {
                     visible: root.pageName === "install" && root.failure !== ""
-                    height: 36
                     accent: true
                     text: root.s("insTryAgain")
                     onClicked: root.retry()
@@ -1650,14 +1552,12 @@ ShellRoot {
 
                 KeyButton {
                     visible: root.page > 0 && root.page < root.pages.indexOf("install")
-                    height: 36
                     text: root.s("insBack")
                     onClicked: root.go(root.page - 1)
                 }
 
                 KeyButton {
                     visible: root.pageName !== "install"
-                    height: 36
                     accent: true
                     enabled: root.ready(root.pageName)
                     opacity: enabled ? 1 : 0.35

@@ -86,7 +86,7 @@ Item {
 
             readonly property bool chosen: row.index === Clipboard.index
             readonly property string kind: modelData.kind
-            readonly property bool hovered: area.containsMouse || forgetArea.containsMouse
+            readonly property bool hovered: area.containsMouse || forget.hovered
 
             width: ListView.view.width
             height: root.rowHeight
@@ -94,7 +94,7 @@ Item {
             Surface {
                 anchors.fill: parent
                 radius: Tokens.drawerRadius - 12
-                color: row.chosen ? Tokens.raised : row.hovered ? Tokens.surface : "transparent"
+                color: row.chosen || row.hovered ? Tokens.raised : "transparent"
             }
 
             MouseArea {
@@ -109,8 +109,8 @@ Item {
 
             RowLayout {
                 anchors.fill: parent
-                anchors.leftMargin: 14
-                anchors.rightMargin: 14
+                anchors.leftMargin: 16
+                anchors.rightMargin: 16
                 spacing: 14
 
                 Rectangle {
@@ -185,24 +185,18 @@ Item {
                     font.pixelSize: row.kind === "colour" || row.kind === "image" ? 12 : 13
                 }
 
-                Ico {
+                // Delete forgets the chosen one from the keyboard: Tab stays with the list.
+                CircleButton {
+                    id: forget
+                    activeFocusOnTab: false
+                    size: 28
+                    bare: true
+                    glyphSize: 14
                     glyph: Icons.close
-                    font.pixelSize: 14
+                    label: Lang.clipForget
                     opacity: row.hovered || row.chosen ? 1 : 0
-                    color: forgetArea.containsMouse ? Tokens.interrupt : Tokens.muted
-
-                    MouseArea {
-                        id: forgetArea
-                        anchors.fill: parent
-                        anchors.margins: -6
-                        enabled: row.hovered || row.chosen
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        Accessible.role: Accessible.Button
-                        Accessible.name: Lang.clipForget
-                        Accessible.onPressAction: Clipboard.forget(row.modelData.id)
-                        onClicked: Clipboard.forget(row.modelData.id)
-                    }
+                    enabled: row.hovered || row.chosen
+                    onClicked: Clipboard.forget(row.modelData.id)
                 }
             }
         }

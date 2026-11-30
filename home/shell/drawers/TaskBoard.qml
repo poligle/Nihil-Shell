@@ -266,6 +266,7 @@ Item {
                     RowLayout {
                         id: laneHead
                         width: parent.width
+                        height: 28
                         spacing: 8
 
                         Label {
@@ -281,7 +282,7 @@ Item {
                             glyph: Icons.broom
                             label: armed ? Lang.confirmTo.arg(Lang.tasksClear.toLocaleLowerCase()) : Lang.tasksClear
                             danger: armed
-                            size: 22
+                            size: 28
                             onClicked: if (root.confirmed("clear")) Tasks.clearDone()
                         }
                     }
@@ -483,9 +484,9 @@ Item {
 
                             Rectangle {
                                 anchors.right: parent.right
-                                anchors.rightMargin: 4
+                                anchors.rightMargin: 2
                                 anchors.top: parent.top
-                                anchors.topMargin: 4
+                                anchors.topMargin: 2
                                 width: tools.width + 8
                                 height: tools.height
                                 radius: 8
@@ -506,34 +507,24 @@ Item {
                                               name: card.armed ? Lang.confirmTo.arg(Lang.tasksDelete.toLocaleLowerCase()) : Lang.tasksDelete }
                                         ].filter(t => t.show)
 
-                                        Ico {
+                                        CircleButton {
                                             id: tool
 
                                             required property var modelData
 
-                                            function act(): void {
+                                            // The card's own keys do what these do: Tab stays on the cards.
+                                            activeFocusOnTab: false
+                                            size: 28
+                                            bare: true
+                                            glyphSize: 14
+                                            glyph: modelData.glyph
+                                            label: modelData.name
+                                            danger: modelData.step === 0 && card.armed
+                                            onClicked: {
                                                 const step = tool.modelData.step;
                                                 if (step === 2) root.editingId = card.modelData.id;
                                                 else if (step === 0) root.remove(card.modelData.id);
                                                 else Tasks.move(card.modelData.id, card.modelData.column + step);
-                                            }
-
-                                            width: 22
-                                            height: 22
-                                            glyph: modelData.glyph
-                                            font.pixelSize: 14
-                                            color: modelData.step === 0 && card.armed ? Tokens.interrupt
-                                                : toolArea.containsMouse ? (modelData.step === 0 ? Tokens.interrupt : Tokens.ink) : Tokens.dim
-
-                                            MouseArea {
-                                                id: toolArea
-                                                anchors.fill: parent
-                                                hoverEnabled: true
-                                                cursorShape: Qt.PointingHandCursor
-                                                Accessible.role: Accessible.Button
-                                                Accessible.name: tool.modelData.name
-                                                Accessible.onPressAction: tool.act()
-                                                onClicked: tool.act()
                                             }
                                         }
                                     }

@@ -24,7 +24,7 @@ Item {
     readonly property string hint: view === "failed" ? Lang.niloHintFailed
         : view === "off" || view === "starting" ? Lang.niloHintOff
         : (view === "intro" && intro.asking) || (view === "settings" && settings.asking) ? Lang.niloHintAuthorize
-        : view === "intro" ? Lang.niloHintIntro
+        : view === "intro" ? (intro.page > 0 ? Lang.niloHintIntroBack : Lang.niloHintIntro)
         : view === "settings" ? Lang.niloHintSettings
         : Nilo.confirm ? Lang.niloHintConfirm
         : Nilo.busy ? Lang.niloHintBusy : Lang.niloHint
@@ -204,7 +204,6 @@ Item {
         CircleButton {
             glyph: Icons.plus
             label: Lang.niloNew
-            size: 32
             visible: root.view === "chat" && Nilo.messages.count > 0
             onClicked: Nilo.reset()
         }
@@ -212,7 +211,6 @@ Item {
         CircleButton {
             glyph: Icons.cog
             label: Lang.cfgNiloSettings
-            size: 32
             visible: root.view === "chat" || root.view === "settings"
             filled: root.view === "settings"
             onClicked: root.page = root.page === "settings" ? "chat" : "settings"

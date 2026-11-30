@@ -389,7 +389,6 @@ ShellRoot {
                     y: parent.height / 2 + 110 - height / 2
                     text: root.note
                     wrong: root.wrong && root.note !== ""
-                    font.pixelSize: 12
                 }
 
                 Label {

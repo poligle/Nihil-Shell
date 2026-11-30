@@ -97,8 +97,6 @@ Item {
                 text: Machine.statusTitle
                 wrong: Machine.phase === "failed"
                 color: Tokens.ink
-                font.family: Tokens.fontSans
-                font.pixelSize: 14
             }
 
             Label {

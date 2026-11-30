@@ -137,23 +137,15 @@ Item {
         onClicked: Nilo.open()
     }
 
-    Ico {
+    CircleButton {
         anchors.right: parent.right
-        anchors.rightMargin: 18
-        y: 20
+        anchors.rightMargin: 11
+        y: 15
+        size: 28
+        bare: true
+        glyphSize: 14
         glyph: Icons.close
-        font.pixelSize: 14
-        color: closeArea.containsMouse ? Tokens.ink : Tokens.muted
-
-        MouseArea {
-            id: closeArea
-            anchors.fill: parent
-            anchors.margins: -8
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            Accessible.role: Accessible.Button
-            Accessible.name: Lang.niloPeekClose
-            onClicked: Nilo.unpeek()
-        }
+        label: Lang.niloPeekClose
+        onClicked: Nilo.unpeek()
     }
 }

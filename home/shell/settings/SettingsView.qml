@@ -65,47 +65,23 @@ Item {
         Repeater {
             model: root.pages
 
-            Surface {
+            ListRow {
                 id: item
 
                 required property var modelData
-                readonly property bool chosen: root.current.name === modelData.name
 
-                x: -14
-                width: side.width + 14
-                height: 36
-                radius: 10
-                color: item.chosen ? Tokens.raised : navArea.containsMouse ? Tokens.surface : "transparent"
+                x: -16
+                width: side.width + 16
+                title: item.modelData.title
+                chosen: root.current.name === item.modelData.name
+                activeFocusOnTab: false
+                focused: side.activeFocus && item.chosen
 
                 Accessible.role: Accessible.PageTab
-                Accessible.name: item.modelData.title
                 Accessible.selectable: true
                 Accessible.selected: item.chosen
-                Accessible.onPressAction: Machine.page = item.modelData.name
 
-                Behavior on color { ColorAnimation { duration: Tokens.animFast } }
-
-                FocusRing {
-                    shown: side.activeFocus && item.chosen
-                    round: item.radius
-                }
-
-                Txt {
-                    anchors.verticalCenter: parent.verticalCenter
-                    x: 14
-                    text: item.modelData.title
-                    color: item.chosen || navArea.containsMouse ? Tokens.ink : Tokens.dim
-
-                    Behavior on color { ColorAnimation { duration: Tokens.animFast } }
-                }
-
-                MouseArea {
-                    id: navArea
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: Machine.page = item.modelData.name
-                }
+                onClicked: Machine.page = item.modelData.name
             }
         }
     }
@@ -114,7 +90,6 @@ Item {
         anchors.top: parent.top
         anchors.right: parent.right
         anchors.margins: 20
-        size: 32
         glyph: Icons.close
         label: Lang.welClose
         onClicked: Machine.hide()
