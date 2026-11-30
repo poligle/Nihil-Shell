@@ -287,15 +287,15 @@ Item {
         }
     }
 
+    // Rows whole, as many as fit above the keys, and what doesn't fit said by the line beside.
     GridView {
         id: grid
         anchors.top: search.bottom
-        anchors.bottom: hints.top
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.margins: Tokens.drawerPadding
         anchors.topMargin: 14
-        anchors.bottomMargin: 10
+        height: Math.max(0, Math.floor((hints.y - 10 - y) / cellHeight) * cellHeight)
         visible: root.mode === "apps"
         clip: true
         cellWidth: width / 7
@@ -355,15 +355,15 @@ Item {
         }
     }
 
+    // As the grid: rows of 44, ListRow's, and 2 between them.
     ListView {
         id: list
         anchors.top: search.bottom
-        anchors.bottom: hints.top
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.margins: Tokens.drawerPadding
         anchors.topMargin: 14
-        anchors.bottomMargin: 10
+        height: Math.max(0, Math.floor((hints.y - 10 - y + spacing) / (44 + spacing)) * (44 + spacing) - spacing)
         visible: root.mode === "actions"
         clip: true
         spacing: 2
@@ -393,6 +393,22 @@ Item {
             }
             onClicked: root.runAction(modelData)
         }
+    }
+
+    Scroller {
+        target: grid
+        anchors.left: grid.right
+        anchors.leftMargin: (Tokens.drawerPadding - width) / 2
+        anchors.top: grid.top
+        anchors.bottom: grid.bottom
+    }
+
+    Scroller {
+        target: list
+        anchors.left: list.right
+        anchors.leftMargin: (Tokens.drawerPadding - width) / 2
+        anchors.top: list.top
+        anchors.bottom: list.bottom
     }
 
     // Armed, an action waits a few seconds for its second Enter or click, as the panel's do.

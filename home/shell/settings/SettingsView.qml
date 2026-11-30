@@ -86,16 +86,22 @@ Item {
         }
     }
 
+    // Its middle on the line of the logo's and the title's, 43 from the top.
     CircleButton {
+        id: closer
         anchors.top: parent.top
         anchors.right: parent.right
-        anchors.margins: 20
+        anchors.topMargin: 25
+        anchors.rightMargin: 20
         glyph: Icons.close
         label: Lang.welClose
         onClicked: Machine.hide()
     }
 
+    // The page and the bar end where the close button's column starts, the rows' lines with the
+    // bar's, so what scrolls never goes under the button; the line beside it is in that column.
     Loader {
+        id: sheet
         anchors.left: side.right
         anchors.leftMargin: 36
         anchors.right: parent.right
@@ -107,12 +113,20 @@ Item {
         source: Qt.resolvedUrl(root.current.file)
     }
 
+    Scroller {
+        target: sheet.item as Flickable
+        anchors.horizontalCenter: closer.horizontalCenter
+        anchors.top: closer.bottom
+        anchors.topMargin: 12
+        anchors.bottom: sheet.bottom
+    }
+
     ApplyBar {
         id: bar
         anchors.left: side.right
         anchors.leftMargin: 36
         anchors.right: parent.right
-        anchors.rightMargin: 28
+        anchors.rightMargin: 64
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 18
     }

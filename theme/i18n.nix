@@ -414,7 +414,6 @@
 		cfgTimeZonePlaceholder = "Busca tu ciudad";
 		cfgLook = "Aspecto";
 		cfgApps = "Aplicaciones";
-		cfgWallpaper = "Fondo";
 		wallAntenna = "Antena";
 		wallBlackhole = "Agujero negro";
 		wallGalaxy = "Galaxia";
@@ -796,6 +795,7 @@
 		insStoppedTitle = "Parado";
 		insTakeUsb = "Quita el USB mientras se reinicia.";
 		insTextInstaller = "Instalador de texto";
+		insTime = "Hora";
 		insTooFull = "%1: está demasiado llena para dar %2 y quedarse con 10 GB libres.";
 		insTryAgain = "Probar otra vez";
 		insUnknownZone = "Zona horaria desconocida: %1.";
@@ -1272,7 +1272,6 @@
 		cfgTimeZonePlaceholder = "Look for your city";
 		cfgLook = "Appearance";
 		cfgApps = "Apps";
-		cfgWallpaper = "Wallpaper";
 		wallAntenna = "Antenna";
 		wallBlackhole = "Black hole";
 		wallGalaxy = "Galaxy";
@@ -1654,6 +1653,7 @@
 		insStoppedTitle = "Stopped";
 		insTakeUsb = "Take the USB stick out as it restarts.";
 		insTextInstaller = "Text installer";
+		insTime = "Time";
 		insTooFull = "%1: too full to give %2 and keep 10 GB free.";
 		insTryAgain = "Try again";
 		insUnknownZone = "Unknown time zone: %1.";

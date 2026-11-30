@@ -60,6 +60,5 @@ Item {
         anchors.bottom: parent.bottom
         height: 1
         color: Tokens.line
-        opacity: 0.6
     }
 }

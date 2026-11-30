@@ -66,6 +66,9 @@ Surface {
         }
         onAccepted: root.accepted()
         onEditingFinished: root.finished()
+        // A window's Escape, as Preferences' that closes it, comes before the field's own keys:
+        // a field that catches Escape claims it first, and its cancel is what Escape does.
+        Keys.onShortcutOverride: event => event.accepted = root.catchEscape && event.key === Qt.Key_Escape
         Keys.onEscapePressed: event => {
             root.escaped();
             event.accepted = root.catchEscape;

@@ -1000,7 +1000,7 @@ ShellRoot {
                         visible: root.pageName === "zone"
 
                         DotText {
-                            text: root.s("insZone")
+                            text: root.s("insTime")
                             font.pixelSize: 34
                         }
 

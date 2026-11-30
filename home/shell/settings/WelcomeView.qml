@@ -64,6 +64,14 @@ Item {
             root.step--;
     }
 
+    // What's been changed isn't left half done: Skip goes to the last page then, where it's applied.
+    function skip(): void {
+        if (Machine.changes > 0)
+            root.step = root.steps.length - 1;
+        else
+            Machine.endWelcome();
+    }
+
     // Enter goes on and Escape back, as the buttons below. A field keeps its Enter, and a
     // button with the focus answers for itself.
     focus: true
@@ -239,7 +247,6 @@ Item {
                             anchors.bottom: parent.bottom
                             height: 1
                             color: Tokens.line
-                            opacity: 0.6
                         }
                     }
                 }
@@ -261,6 +268,7 @@ Item {
         }
 
         Loader {
+            id: sheet
             anchors.fill: parent
             active: root.current in root.files
             source: active ? Qt.resolvedUrl(root.files[root.current]) : ""
@@ -306,6 +314,15 @@ Item {
         }
     }
 
+    // Where Preferences has it, under its close button.
+    Scroller {
+        target: sheet.item as Flickable
+        anchors.right: parent.right
+        anchors.rightMargin: 37
+        anchors.top: body.top
+        anchors.bottom: body.bottom
+    }
+
     Item {
         id: footer
         anchors.left: parent.left
@@ -330,7 +347,7 @@ Item {
             KeyButton {
                 visible: !root.last
                 text: Lang.welSkip
-                onClicked: Machine.endWelcome()
+                onClicked: root.skip()
             }
 
             KeyButton {
