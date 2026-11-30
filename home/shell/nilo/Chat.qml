@@ -18,7 +18,7 @@ Item {
     readonly property real emptyTop: Math.max(faceRoom,
         (height - faceRoom - (empty.visible ? empty.implicitHeight : down.implicitHeight)) / 2 + faceRoom)
 
-    readonly property var voices: ({ ink: String(Tokens.ink), dim: String(Tokens.dim), code: "#E6E6E6",
+    readonly property var voices: ({ ink: String(Tokens.ink), dim: String(Tokens.dim), code: String(Tokens.code),
                                      surface: String(Tokens.surface), mono: Tokens.fontMono, icons: Tokens.fontIcons })
 
     function scroll(step: real): void {
@@ -214,14 +214,13 @@ Item {
         onVisibleChanged: if (visible) greet()
         Component.onCompleted: greet()
 
-        DotText {
-            id: hello
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: Math.min(implicitWidth, parent.width)
+        Txt {
+            width: parent.width
             horizontalAlignment: Text.AlignHCenter
-            elide: Text.ElideRight
+            wrapMode: Text.WordWrap
+            elide: Text.ElideNone
             text: empty.greeting
-            font.pixelSize: 30
+            font.pixelSize: 28
         }
 
         Txt {

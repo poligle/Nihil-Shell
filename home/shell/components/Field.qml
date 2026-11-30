@@ -51,6 +51,8 @@ Surface {
         anchors.rightMargin: 12
         background: null
         color: Tokens.ink
+        selectionColor: Tokens.ink
+        selectedTextColor: Tokens.black
         placeholderText: root.placeholder
         placeholderTextColor: Tokens.muted
         font.family: Tokens.fontMono

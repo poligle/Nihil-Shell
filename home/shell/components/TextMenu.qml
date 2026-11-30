@@ -34,7 +34,7 @@ QQC.Menu {
             leftPadding: 12
             rightPadding: 12
             text: item.text
-            color: item.enabled ? Tokens.ink : Tokens.off
+            color: item.enabled ? Tokens.ink : Tokens.faint
             font.pixelSize: 13
             verticalAlignment: Text.AlignVCenter
         }

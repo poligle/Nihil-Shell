@@ -51,7 +51,7 @@ Item {
                 spacing: 4
 
                 Label {
-                    text: "ex nihilo"
+                    text: Tokens.motto
                     font.italic: true
                 }
 

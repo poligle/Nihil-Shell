@@ -281,7 +281,7 @@ let
 			text = "<i>${t.motto}</i>";
 			font_family = t.fonts.mono;
 			font_size = points screen.scale 12;
-			color = rgb t.palette.off;
+			color = rgb t.palette.muted;
 			position = at screen.scale 0 40;
 			halign = "center";
 			valign = "bottom";

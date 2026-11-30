@@ -169,7 +169,7 @@ Scope {
                     id: behind
                     output: root.output
                     screenSize: Qt.vector2d(win.width, win.height)
-                    dim: 1 - 0.5 * win.launcherP
+                    dim: 1 - Tokens.scrim * win.launcherP
                     windows: win.bumps.some(bump => bump.d > 0.5) || popups.shown
                         || Glass.underFrame(behind.monitor, root.inset, root.edge, win.width, win.height)
                 }
@@ -178,7 +178,7 @@ Scope {
             Rectangle {
                 anchors.fill: parent
                 color: Tokens.black
-                opacity: 0.5 * win.launcherP
+                opacity: Tokens.scrim * win.launcherP
                 visible: opacity > 0
             }
 

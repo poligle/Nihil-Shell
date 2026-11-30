@@ -1620,7 +1620,6 @@ ShellRoot {
                 anchors.verticalCenter: keys.verticalCenter
                 visible: root.pageName === "welcome"
                 text: Tokens.motto
-                color: Tokens.off
                 font.italic: true
                 font.pixelSize: 12
             }

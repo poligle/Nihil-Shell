@@ -50,7 +50,7 @@ Scope {
         Rectangle {
             anchors.fill: parent
             color: Tokens.black
-            opacity: 0.7
+            opacity: Tokens.scrim
 
             MouseArea {
                 anchors.fill: parent
@@ -71,7 +71,7 @@ Scope {
                 sourceComponent: Backdrop {
                     output: win.target.name
                     screenSize: Qt.vector2d(win.width, win.height)
-                    dim: 0.3
+                    dim: 1 - Tokens.scrim
                     windows: true
                 }
             }

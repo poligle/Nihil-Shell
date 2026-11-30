@@ -11,6 +11,7 @@ FROST = 6.0
 SCATTER = 0.25
 HALO = 0.9
 WOBBLE = 1.5
+CAP = 0.09
 
 
 def round_box(px, py, hx, hy, r):
@@ -62,6 +63,12 @@ def smoothstep(e0, e1, x):
     return t * t * (3 - 2 * t)
 
 
+def capped(light):
+    # As in the shell's shaders: what comes through, its brightest channel no more than CAP and
+    # its hue kept, so muted text on the glass keeps 4.5:1 over the brightest dots.
+    return light * np.minimum(1.0, CAP / np.maximum(light.max(axis=-1, keepdims=True), 1e-4))
+
+
 def glass(img, out, cx, cy, hx, hy, r, scale):
     height, width = img.shape[:2]
     radius = r / scale
@@ -106,9 +113,9 @@ def glass(img, out, cx, cy, hx, hy, r, scale):
     frosted = sample(thin, ax, ay) * (1 - uneven) + sample(thick, ax, ay) * uneven
     frosted = frosted * (1 + (hash2(np.floor(lx * scale), np.floor(ly * scale)) - 0.5)[..., None] * 0.12)
     mixk = (smoothstep(0.08, 0.7, k) * clarity)[..., None]
-    behind = frosted + (clear - frosted) * mixk
+    behind = capped(frosted + (clear - frosted) * mixk)
 
-    wide = sample(blur(area, 0.42 * FROST * 2.2 * scale + 0.6 * FROST * scale), ax, ay)
+    wide = capped(sample(blur(area, 0.42 * FROST * 2.2 * scale + 0.6 * FROST * scale), ax, ay))
     col = behind * TRANSMISSION + wide * SCATTER * (0.35 + TRANSMISSION)
 
     edge = np.exp(-depth / (2.5 * scale))[..., None]

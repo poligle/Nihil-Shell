@@ -450,7 +450,7 @@ Item {
             elide: Text.ElideRight
             text: root.result || "0"
             font.pixelSize: 56
-            color: root.result ? Tokens.ink : Tokens.off
+            color: root.result ? Tokens.ink : Tokens.faint
         }
     }
 

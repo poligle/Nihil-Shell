@@ -107,7 +107,7 @@ Item {
 
             Label {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: "ex nihilo"
+                text: Tokens.motto
                 font.italic: true
             }
 

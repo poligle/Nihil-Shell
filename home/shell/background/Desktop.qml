@@ -39,7 +39,7 @@ Scope {
 
     // The note being written, by name, in its sheet over the windows; "" while none is.
     property string writing: ""
-    readonly property var noteVoices: ({ ink: String(Tokens.ink), dim: String(Tokens.dim), code: "#E6E6E6", surface: String(Tokens.surface),
+    readonly property var noteVoices: ({ ink: String(Tokens.ink), dim: String(Tokens.dim), code: String(Tokens.code), surface: String(Tokens.surface),
                                          mono: Tokens.fontMono, icons: Tokens.fontIcons, breaks: true, tasks: true, size: 13, line: 1.25 })
 
     function write(name: string): void {
@@ -480,7 +480,8 @@ Scope {
                 anchors.fill: parent
                 z: -2
                 visible: Machine.arranging
-                color: Qt.rgba(0, 0, 0, 0.55)
+                color: Tokens.black
+                opacity: Tokens.scrim
                 radius: Tokens.drawerRadius
 
                 MouseArea {

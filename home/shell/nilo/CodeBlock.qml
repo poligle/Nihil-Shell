@@ -57,7 +57,7 @@ Surface {
         selectByMouse: true
         textFormat: TextEdit.PlainText
         wrapMode: TextEdit.WrapAtWordBoundaryOrAnywhere
-        color: "#E6E6E6"
+        color: Tokens.code
         selectionColor: Tokens.ink
         selectedTextColor: Tokens.black
         font.family: Tokens.fontMono

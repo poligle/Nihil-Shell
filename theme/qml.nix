@@ -18,10 +18,13 @@ in
 		    readonly property color raised: "#${t.palette.raised}"
 		    readonly property color line: "#${t.palette.line}"
 		    readonly property color off: "#${t.palette.off}"
+		    readonly property color faint: "#${t.palette.faint}"
 		    readonly property color muted: "#${t.palette.muted}"
 		    readonly property color dim: "#${t.palette.dim}"
+		    readonly property color code: "#${t.palette.code}"
 		    readonly property color ink: "#${t.palette.ink}"
 		    readonly property color interrupt: "#${t.palette.signal}"
+		    readonly property real scrim: ${toString t.scrim}
 
 		    readonly property string motto: "${t.motto}"
 

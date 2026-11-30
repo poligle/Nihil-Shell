@@ -499,7 +499,6 @@ ShellRoot {
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: 40
                     text: Tokens.motto
-                    color: Tokens.off
                     font.italic: true
                     font.pixelSize: 12
                 }
