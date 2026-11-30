@@ -522,6 +522,7 @@
 		clipEmpty = "Nada copiado todavía.";
 		clipPictureSize = "%1 × %2";
 		clipForget = "Olvidar";
+		clipHint = "[%1] Siguiente|[Shift + %1] Anterior|[Enter] Pegar|[Supr] Olvidar|[Esc] Volver";
 		cfgClipboard = "Historial del portapapeles";
 		cfgClipboardOff = "No";
 		cfgClipboardWipe = "Olvidar";
@@ -1379,6 +1380,7 @@
 		clipEmpty = "Nothing copied yet.";
 		clipPictureSize = "%1 × %2";
 		clipForget = "Forget";
+		clipHint = "[%1] Next|[Shift + %1] Previous|[Enter] Paste|[Del] Forget|[Esc] Back";
 		cfgClipboard = "Clipboard history";
 		cfgClipboardOff = "Off";
 		cfgClipboardWipe = "Forget";

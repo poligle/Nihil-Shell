@@ -21,14 +21,18 @@ Item {
     readonly property real ratio: root.size.w > 0 && root.size.h > 0 ? root.size.w / root.size.h : 16 / 9
     readonly property real cardH: 150
     readonly property real cardW: Math.round(root.cardH * root.ratio)
+    readonly property real small: 0.86
+    readonly property real gap: 14
     readonly property var ids: {
         const used = Hyprland.workspaces.values.filter(w => w.id > 0).map(w => w.id);
         const count = Math.max(Config.persistentWorkspaces, ...used);
         return Array.from({ length: count }, (_, i) => i + 1);
     }
 
-    implicitWidth: root.ids.length * (root.cardW + 14) - 14 + 48
-    implicitHeight: 22 + root.cardH + 30 + 48
+    // The chosen card whole and the rest smaller, the gaps between them and the drawer's sides.
+    implicitWidth: Math.max(0, root.ids.length - 1) * (Math.round(root.cardW * root.small) + root.gap) + root.cardW
+        + 2 * Tokens.drawerPadding
+    implicitHeight: Tokens.drawerPaddingTop + root.cardH + 30 + 48
 
     readonly property string wallpaper: Machine.wallpaper !== "" ? Machine.wallpaper : Machine.get("wallpaper", "night")
     function wallpaperFor(output: string): string {
@@ -112,12 +116,12 @@ Item {
 
     ListView {
         anchors.fill: parent
-        anchors.leftMargin: 24
-        anchors.rightMargin: 24
-        anchors.topMargin: 22
+        anchors.leftMargin: Tokens.drawerPadding
+        anchors.rightMargin: Tokens.drawerPadding
+        anchors.topMargin: Tokens.drawerPaddingTop
         anchors.bottomMargin: 48
         orientation: ListView.Horizontal
-        spacing: 14
+        spacing: root.gap
         clip: true
         model: root.ids
         currentIndex: root.index
@@ -137,27 +141,30 @@ Item {
             readonly property var ws: Hyprland.workspaces.values.find(w => w.id === card.modelData) ?? null
             readonly property var mon: card.ws?.monitor ?? root.monitor
             readonly property var area: root.logical(card.mon)
-            readonly property real across: card.area.w > 0 ? card.area.w / root.cardW : 1
-            readonly property real down: card.area.h > 0 ? card.area.h / root.cardH : 1
-            readonly property bool chosen: card.index === root.index || pointer.containsMouse
+            readonly property bool chosen: card.index === root.index
             readonly property bool current: (Hyprland.focusedWorkspace?.id ?? 0) === card.modelData
+            // The chosen one as it is, the rest smaller: the card itself, not a picture of it, so the
+            // gaps stay as they are and its lines keep their width.
+            property real fraction: chosen ? 1 : root.small
+            // Its screen whole in the card, as it is, whatever the card's own shape: what's left over
+            // is black.
+            readonly property real fit: card.area.w > 0 && card.area.h > 0
+                ? Math.max(card.area.w / face.width, card.area.h / face.height) : 1
 
-            width: root.cardW
+            Behavior on fraction { NumberAnimation { duration: Tokens.animFast; easing.type: Easing.OutCubic } }
+
+            width: Math.round(root.cardW * fraction)
             height: ListView.view.height
 
-            // The chosen one as it is, the rest smaller.
             Item {
                 id: face
-                width: root.cardW
-                height: root.cardH
-                scale: card.index === root.index ? 1 : 0.86
-
-                Behavior on scale { NumberAnimation { duration: Tokens.animFast; easing.type: Easing.OutCubic } }
+                width: card.width
+                height: Math.round(root.cardH * card.fraction)
+                y: Math.round((root.cardH - height) / 2)
 
                 MouseArea {
                     id: pointer
-                    width: root.cardW
-                    height: root.cardH
+                    anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: root.go(card.modelData)
@@ -165,8 +172,7 @@ Item {
 
                 ClippingRectangle {
                     id: screen
-                    width: root.cardW
-                    height: root.cardH
+                    anchors.fill: parent
                     radius: 14
                     color: Tokens.black
                     layer.enabled: true
@@ -174,63 +180,70 @@ Item {
                         saturation: card.chosen ? 0 : -1
                     }
 
-                    Image {
-                        property bool primary: false
-                        anchors.fill: parent
-                        source: root.wallpaperFor(primary ? Config.primaryOutput : (card.mon?.name ?? root.output))
-                        sourceSize.width: root.cardW * 2
-                        fillMode: Image.PreserveAspectCrop
-                        asynchronous: true
-                        onStatusChanged: {
-                            if (status === Image.Error && !primary)
-                                primary = true;
-                        }
-                    }
+                    Item {
+                        anchors.centerIn: parent
+                        width: card.area.w > 0 ? card.area.w / card.fit : parent.width
+                        height: card.area.h > 0 ? card.area.h / card.fit : parent.height
 
-                    Repeater {
-                        model: card.ws ? card.ws.toplevels : null
-
-                        delegate: Item {
-                            id: client
-
-                            required property var modelData
-
-                            readonly property var ipc: client.modelData.lastIpcObject ?? ({})
-
-                            z: (client.ipc.fullscreen ?? 0) > 0 ? 2000
-                                : client.ipc.floating ? 1000 - (client.ipc.focusHistoryID ?? 0) : 0
-                            x: client.ipc.at && card.mon ? (client.ipc.at[0] - card.mon.x) / card.across : 0
-                            y: client.ipc.at && card.mon ? (client.ipc.at[1] - card.mon.y) / card.down : 0
-                            width: client.ipc.size ? client.ipc.size[0] / card.across : 0
-                            height: client.ipc.size ? client.ipc.size[1] / card.down : 0
-
-                            ScreencopyView {
-                                anchors.fill: parent
-                                captureSource: root.active ? client.modelData.wayland : null
-                                live: false
+                        // Its own render, in its own proportion; the primary's, if it has none, cut to fit.
+                        Image {
+                            property bool primary: false
+                            anchors.fill: parent
+                            source: root.wallpaperFor(primary ? Config.primaryOutput : (card.mon?.name ?? root.output))
+                            sourceSize.width: root.cardW * 2
+                            fillMode: Image.PreserveAspectCrop
+                            asynchronous: true
+                            onStatusChanged: {
+                                if (status === Image.Error && !primary)
+                                    primary = true;
                             }
+                        }
 
-                            MouseArea {
-                                anchors.fill: parent
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: root.reach(client.modelData)
+                        Repeater {
+                            model: card.ws ? card.ws.toplevels : null
+
+                            delegate: Item {
+                                id: client
+
+                                required property var modelData
+
+                                readonly property var ipc: client.modelData.lastIpcObject ?? ({})
+
+                                z: (client.ipc.fullscreen ?? 0) > 0 ? 2000
+                                    : client.ipc.floating ? 1000 - (client.ipc.focusHistoryID ?? 0) : 0
+                                x: client.ipc.at && card.mon ? (client.ipc.at[0] - card.mon.x) / card.fit : 0
+                                y: client.ipc.at && card.mon ? (client.ipc.at[1] - card.mon.y) / card.fit : 0
+                                width: client.ipc.size ? client.ipc.size[0] / card.fit : 0
+                                height: client.ipc.size ? client.ipc.size[1] / card.fit : 0
+
+                                ScreencopyView {
+                                    anchors.fill: parent
+                                    captureSource: root.active ? client.modelData.wayland : null
+                                    live: false
+                                }
+
+                                MouseArea {
+                                    anchors.fill: parent
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: root.reach(client.modelData)
+                                }
                             }
                         }
                     }
                 }
 
+                // Under the pointer, a line of muted: the chosen one is still the one Enter goes to.
                 Rectangle {
-                    width: root.cardW
-                    height: root.cardH
+                    anchors.fill: parent
                     radius: 14
                     color: "transparent"
                     border.width: card.chosen ? 2 : 1
-                    border.color: card.chosen ? Tokens.ink : Tokens.line
+                    border.color: card.chosen ? Tokens.ink : pointer.containsMouse ? Tokens.muted : Tokens.line
                 }
             }
 
             Label {
-                y: root.cardH * (1 + face.scale) / 2 + 8
+                y: Math.round((root.cardH + face.height) / 2) + 8
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: card.modelData
                 color: card.current ? Tokens.ink : Tokens.dim

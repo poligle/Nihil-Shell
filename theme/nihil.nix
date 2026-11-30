@@ -57,11 +57,13 @@ in
 
 	frame =
 	{
-		thickness    = 8;
-		bar          = 44;
-		radius       = 20;   # inner corners of the frame
-		fillet       = 14;   # concave joint between frame and drawers
-		drawerRadius = 22;   # convex corners of the drawers
+		thickness        = 8;
+		bar              = 44;
+		radius           = 20;   # inner corners of the frame
+		fillet           = 14;   # concave joint between frame and drawers
+		drawerRadius     = 22;   # convex corners of the drawers
+		drawerPadding    = 24;   # from a drawer's sides to what's in it
+		drawerPaddingTop = 22;   # and from its top
 	};
 
 	windows =

@@ -47,15 +47,10 @@ Scope {
             onActivated: Machine.hide()
         }
 
-        Rectangle {
+        // What it's over goes under the frame's scrim, as under the launcher's; a click there closes it.
+        MouseArea {
             anchors.fill: parent
-            color: Tokens.black
-            opacity: Tokens.scrim
-
-            MouseArea {
-                anchors.fill: parent
-                onClicked: Machine.hide()
-            }
+            onClicked: Machine.hide()
         }
 
         Item {

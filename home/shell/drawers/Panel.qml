@@ -136,9 +136,9 @@ Item {
         anchors.bottom: footer.top
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.topMargin: 22
-        anchors.leftMargin: 26
-        anchors.rightMargin: 22
+        anchors.topMargin: Tokens.drawerPaddingTop
+        anchors.leftMargin: Tokens.drawerPadding
+        anchors.rightMargin: Tokens.drawerPadding
         contentHeight: column.implicitHeight
         bottomMargin: 18
         clip: true
@@ -489,8 +489,8 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.leftMargin: 26
-        anchors.rightMargin: 22
+        anchors.leftMargin: Tokens.drawerPadding
+        anchors.rightMargin: Tokens.drawerPadding
         anchors.bottomMargin: 22
         spacing: 8
 

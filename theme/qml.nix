@@ -38,6 +38,10 @@ in
 		    readonly property int frameRadius: ${toString t.frame.radius}
 		    readonly property int fillet: ${toString t.frame.fillet}
 		    readonly property int drawerRadius: ${toString t.frame.drawerRadius}
+		    readonly property int drawerPadding: ${toString t.frame.drawerPadding}
+		    readonly property int drawerPaddingTop: ${toString t.frame.drawerPaddingTop}
+		    readonly property int windowGap: ${toString t.windows.gapsOut}
+		    readonly property int windowRadius: ${toString t.windows.rounding}
 
 		    readonly property int animFast: ${toString t.motion.fast}
 		    readonly property int animNormal: ${toString t.motion.normal}

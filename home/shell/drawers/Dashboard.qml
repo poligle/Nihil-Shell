@@ -33,9 +33,9 @@ Item {
     ColumnLayout {
         id: layout
         anchors.fill: parent
-        anchors.leftMargin: 32
-        anchors.rightMargin: 32
-        anchors.topMargin: 22
+        anchors.leftMargin: Tokens.drawerPadding
+        anchors.rightMargin: Tokens.drawerPadding
+        anchors.topMargin: Tokens.drawerPaddingTop
         anchors.bottomMargin: 24
         spacing: 16
 

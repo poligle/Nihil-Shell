@@ -187,9 +187,9 @@ Item {
 
     NiloView {
         id: niloView
-        x: 24
+        x: Tokens.drawerPadding
         y: 14
-        width: parent.width - 48
+        width: parent.width - 2 * Tokens.drawerPadding
         height: Math.max(0, search.y - y - 16)
         visible: root.niloP > 0 && root.opacity > 0
         opacity: root.niloP
@@ -202,9 +202,10 @@ Item {
 
     Surface {
         id: search
-        x: 24
-        y: 24 + root.niloP * (root.height - height - 74)
-        width: parent.width - 48
+        x: Tokens.drawerPadding
+        // At the top, or with Nilo at the foot, 50 from it.
+        y: Tokens.drawerPaddingTop + root.niloP * (root.height - height - 50 - Tokens.drawerPaddingTop)
+        width: parent.width - 2 * Tokens.drawerPadding
         height: 48
         radius: 12
         color: Tokens.surface
@@ -292,7 +293,7 @@ Item {
         anchors.bottom: hints.top
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.margins: 24
+        anchors.margins: Tokens.drawerPadding
         anchors.topMargin: 14
         anchors.bottomMargin: 10
         visible: root.mode === "apps"
@@ -360,7 +361,7 @@ Item {
         anchors.bottom: hints.top
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.margins: 24
+        anchors.margins: Tokens.drawerPadding
         anchors.topMargin: 14
         anchors.bottomMargin: 10
         visible: root.mode === "actions"

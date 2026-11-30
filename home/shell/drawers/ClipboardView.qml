@@ -12,8 +12,9 @@ Item {
     property bool active: false
 
     readonly property real rowHeight: 52
+    readonly property real listTop: Tokens.drawerPaddingTop + 28
 
-    implicitHeight: 46 + Math.max(1, Clipboard.items.length) * rowHeight + 12
+    implicitHeight: listTop + Math.max(1, Clipboard.items.length) * rowHeight + 48
 
     onActiveChanged: if (active) keys.forceActiveFocus()
 
@@ -48,14 +49,14 @@ Item {
     }
 
     Label {
-        x: 26
-        y: 18
+        x: Tokens.drawerPadding
+        y: Tokens.drawerPaddingTop
         text: Lang.clipTitle
     }
 
     Txt {
-        x: 26
-        y: 46
+        x: Tokens.drawerPadding
+        y: root.listTop
         height: root.rowHeight
         visible: Clipboard.items.length === 0
         text: Lang.clipEmpty
@@ -63,13 +64,14 @@ Item {
         font.pixelSize: 13
     }
 
+    // An entry's words under the title: the list reaches out by the 16 its rows keep inside.
     ListView {
         id: list
         anchors.fill: parent
-        anchors.topMargin: 46
-        anchors.leftMargin: 12
-        anchors.rightMargin: 12
-        anchors.bottomMargin: 12
+        anchors.topMargin: root.listTop
+        anchors.leftMargin: Tokens.drawerPadding - 16
+        anchors.rightMargin: Tokens.drawerPadding - 16
+        anchors.bottomMargin: 48
         clip: true
         interactive: contentHeight > height
         model: Clipboard.items
@@ -200,5 +202,12 @@ Item {
                 }
             }
         }
+    }
+
+    KeyHints {
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottomMargin: 16
+        text: Lang.clipHint.arg(Case.key(Clipboard.keyName !== "" ? Clipboard.keyName : "Tab"))
     }
 }

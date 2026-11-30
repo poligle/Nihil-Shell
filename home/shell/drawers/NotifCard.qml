@@ -19,7 +19,7 @@ Surface {
     readonly property string image: Notifs.picture(notification?.image ?? "")
 
     implicitHeight: content.implicitHeight + 28
-    radius: 18
+    radius: popup ? Tokens.windowRadius : 18
     color: Tokens.black
     border.width: 1
     property color borderTint: hover.hovered ? Tokens.muted : Tokens.line
