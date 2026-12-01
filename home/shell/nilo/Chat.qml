@@ -387,6 +387,7 @@ Item {
         }
     }
 
+    // Scrolled, what's gone up fades out under the top edge.
     ListView {
         id: list
         anchors.fill: parent
@@ -395,6 +396,10 @@ Item {
         boundsBehavior: Flickable.StopAtBounds
         visible: Nilo.messages.count > 0
         bottomMargin: 8
+        layer.enabled: !list.atYBeginning
+        layer.effect: Fade {
+            atTop: 22
+        }
 
         onCountChanged: if (root.follow) Qt.callLater(positionViewAtEnd)
         onContentHeightChanged: if (root.follow) Qt.callLater(positionViewAtEnd)
@@ -604,7 +609,7 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             width: entry.width - 16
                             text: root.toolText(entry.name, entry.status, entry.info)
-                            color: entry.status === "running" ? Tokens.dim : Tokens.muted
+                            color: entry.status === "failed" ? Tokens.ink : entry.status === "running" ? Tokens.dim : Tokens.muted
                             font.family: Tokens.fontMono
                             font.pixelSize: 11
                         }
@@ -902,21 +907,10 @@ Item {
                 Row {
                     spacing: 10
 
-                    Rectangle {
-                        y: 6
-                        width: 6
-                        height: 6
-                        radius: 3
-                        color: Tokens.interrupt
-                    }
-
-                    Txt {
-                        width: entry.width - (download.visible ? download.width + 30 : start.visible ? start.width + 30 : 16)
+                    Alert {
+                        width: entry.width - (download.visible ? download.width + 14 : start.visible ? start.width + 14 : 0)
                         text: root.errorText(entry.name, entry.text)
-                        color: Tokens.dim
                         wrapMode: Text.Wrap
-                        elide: Text.ElideNone
-                        font.pixelSize: 13
                     }
 
                     KeyButton {
@@ -976,18 +970,6 @@ Item {
                     onTriggered: typing.lit = (typing.lit + 1) % 3
                 }
             }
-        }
-    }
-
-    Rectangle {
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: parent.top
-        height: 22
-        visible: list.visible && !list.atYBeginning
-        gradient: Gradient {
-            GradientStop { position: 0; color: Tokens.black }
-            GradientStop { position: 1; color: "transparent" }
         }
     }
 }

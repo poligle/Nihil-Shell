@@ -46,8 +46,7 @@ Scope {
         // OnDemand, not Exclusive: Hyprland drops every focus grab when a layer turns exclusive.
         // A drawer the pointer opened, launcher included, takes no keys: with the pointer left at
         // an edge, what's typed into a window would go to it. A click on it, or its keys, do.
-        WlrLayershell.keyboardFocus: clipKeys ? WlrKeyboardFocus.Exclusive
-            : ((launcherOpen || panelOpen || dashOpen) && !Drawers.byHover) || wallOpen || ovOpen
+        WlrLayershell.keyboardFocus: ((launcherOpen || panelOpen || dashOpen) && !Drawers.byHover) || wallOpen || ovOpen || clipKeys
             ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
         Loader {
@@ -156,10 +155,12 @@ Scope {
 
         HyprlandFocusGrab {
             windows: [win]
-            active: ((win.launcherOpen || win.panelOpen || win.dashOpen) && !Drawers.byHover) || win.wallOpen || win.ovOpen
+            active: ((win.launcherOpen || win.panelOpen || win.dashOpen) && !Drawers.byHover) || win.wallOpen || win.ovOpen || win.clipKeys
             onCleared: {
                 if (Drawers.current !== "clipboard")
                     Drawers.close();
+                else if (Clipboard.keyboard)
+                    Clipboard.cancel();
             }
         }
 

@@ -56,7 +56,7 @@ Read-only: `tokens` (the design tokens), `strings` (the selected language), `sou
 | `SUPER + P`                       | Settings panel (or rest the pointer in the top-right corner) |
 | `SUPER + K`                       | Lock                                          |
 | `SUPER + O`                       | Preferences (also the cog in quick settings, and `>` in the launcher) |
-| `SUPER + W`                       | Wallpapers, out of the bottom edge, each shown as it's reached. Held as `SUPER + A`: `W` again the next, `SHIFT + W` the one before, letting go of `SUPER` keeps it; let go first and it stays, for the arrows, Enter, Escape or a click |
+| `SUPER + W`                       | Wallpapers, out of the bottom edge, each shown as it's reached. Held as `SUPER + A`: `W` again the next, `SHIFT + W` the one before, letting go of `SUPER` keeps it; let go first and it stays, for the arrows, Enter, Escape or a click, and `SUPER + W` closes it |
 | `SUPER` (alone)                   | Terminal (kitty), a program                   |
 | `SUPER + E / X`                   | Files (Thunar) and Zen, programs too          |
 | `SUPER + C` / `SUPER + V`         | Copy / paste; `SUPER + V` held, the clipboard history (`V` again for the next one, let go to paste, `Esc`: none) |
@@ -66,7 +66,7 @@ Read-only: `tokens` (the design tokens), `strings` (the selected language), `sou
 | `SUPER + arrows`                  | Move focus                                    |
 | `SUPER + 1…0`                     | Workspace (`SHIFT` moves the window there)    |
 | `SUPER + Tab`, 3 fingers sideways | Next workspace / switch workspaces            |
-| `SUPER + A`                       | All workspaces, with their windows over the wallpaper. Held as `SUPER + V`: `A` again chooses the next, `SHIFT + A` the one before, letting go of `SUPER` goes there; let go first and it stays, for the arrows, Enter, Escape or a click (a click on a window goes to it) |
+| `SUPER + A`                       | All workspaces, with their windows over the wallpaper. Held as `SUPER + V`: `A` again chooses the next, `SHIFT + A` the one before, letting go of `SUPER` goes there; let go first and it stays, for the arrows, Enter, Escape or a click (a click on a window goes to it), and `SUPER + A` closes it |
 | `SUPER + Escape`, 4 fingers       | Scratchpad (`SUPER + SHIFT + Escape` sends the window) |
 | `SUPER + H`                       | Colour picker                                 |
 | `Print` / `SHIFT + Print`         | Screenshot of the screen the pointer is on, kept in Pictures (Screenshots, or Capturas in Spanish) and copied / record it |

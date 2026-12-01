@@ -72,28 +72,22 @@ Item {
 
             readonly property bool cut: answer.implicitHeight > root.maxAnswer
 
+            // Cut, it fades out over its last 48 pixels.
+            layer.enabled: answerBox.cut
+            layer.effect: Fade {
+                atBottom: 48
+            }
+
             Text {
                 id: answer
                 width: parent.width
                 text: Markdown.html(Nilo.peekText, root.voices)
                 textFormat: Text.RichText
                 wrapMode: Text.Wrap
-                color: root.failed ? Tokens.dim : Tokens.ink
+                color: Tokens.ink
                 font.family: Tokens.fontSans
                 font.pixelSize: 14
                 lineHeight: 1.25
-            }
-
-            Rectangle {
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                height: 48
-                visible: answerBox.cut
-                gradient: Gradient {
-                    GradientStop { position: 0; color: "transparent" }
-                    GradientStop { position: 1; color: Tokens.black }
-                }
             }
         }
 

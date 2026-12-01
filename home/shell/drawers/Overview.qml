@@ -92,8 +92,8 @@ Item {
         id: keys
         anchors.fill: parent
         focus: root.active
-        Keys.onLeftPressed: root.index = Math.max(0, root.index - 1)
-        Keys.onRightPressed: root.index = Math.min(root.ids.length - 1, root.index + 1)
+        Keys.onLeftPressed: root.step(-1)
+        Keys.onRightPressed: root.step(1)
         Keys.onReturnPressed: root.go(root.ids[root.index])
         Keys.onEnterPressed: root.go(root.ids[root.index])
         Keys.onEscapePressed: Drawers.close()

@@ -131,10 +131,13 @@ Item {
                 width: root.column
                 spacing: 16
 
-                DotText {
-                    anchors.horizontalCenter: parent.horizontalCenter
+                Txt {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.WordWrap
+                    elide: Text.ElideNone
                     text: Lang.introHello
-                    font.pixelSize: 34
+                    font.pixelSize: 28
                 }
 
                 Txt {

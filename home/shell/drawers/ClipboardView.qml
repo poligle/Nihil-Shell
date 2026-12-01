@@ -25,15 +25,17 @@ Item {
 
         Keys.onPressed: event => {
             const back = (event.modifiers & Qt.ShiftModifier) !== 0;
-            if (event.key === Clipboard.keyCode || event.key === Qt.Key_Tab || event.key === Qt.Key_Down)
+            if (Clipboard.isOwn(event.key, event.modifiers))
+                Clipboard.cancel();
+            else if (event.key === Clipboard.keyCode || event.key === Qt.Key_Tab || event.key === Qt.Key_Down || event.key === Qt.Key_Right)
                 Clipboard.step(back ? -1 : 1);
-            else if (event.key === Qt.Key_Backtab || event.key === Qt.Key_Up)
+            else if (event.key === Qt.Key_Backtab || event.key === Qt.Key_Up || event.key === Qt.Key_Left)
                 Clipboard.step(-1);
             else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter)
                 Clipboard.paste();
             else if (event.key === Qt.Key_Escape)
                 Clipboard.cancel();
-            else if (event.key === Qt.Key_Delete)
+            else if (event.key === Qt.Key_Delete || event.key === Qt.Key_Backspace)
                 Clipboard.forgetChosen();
             else
                 return;

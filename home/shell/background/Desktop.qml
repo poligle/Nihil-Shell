@@ -1120,6 +1120,10 @@ Scope {
                             contentY: notePage.scrolled
                             interactive: false
                             clip: true
+                            layer.enabled: notePage.more
+                            layer.effect: Fade {
+                                atBottom: Math.min(40, notePage.shown)
+                            }
 
                             Text {
                                 id: noteText
@@ -1158,18 +1162,6 @@ Scope {
                             text: Lang.notePlaceholder
                             color: Tokens.muted
                             font.pixelSize: root.noteVoices.size
-                        }
-
-                        Rectangle {
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            y: notePage.shown - height
-                            height: Math.min(40, notePage.shown)
-                            visible: notePage.more
-                            gradient: Gradient {
-                                GradientStop { position: 0; color: "transparent" }
-                                GradientStop { position: 1; color: Tokens.black }
-                            }
                         }
 
                         // A notch at a time, a touchpad's small steps adding up to one.
