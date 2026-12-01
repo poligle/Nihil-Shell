@@ -95,6 +95,24 @@ Item {
         onTriggered: root.greeting = false
     }
 
+    // With a conversation going, a new one takes a second Ctrl+N or click within 3 s, as on the
+    // task board: the one going is gone with it.
+    function renew(): void {
+        if (Nilo.messages.count === 0 || armed === "new") {
+            armed = "";
+            Nilo.reset();
+            return;
+        }
+        armed = "new";
+        disarm.restart();
+    }
+
+    Timer {
+        id: disarm
+        interval: 3000
+        onTriggered: if (root.armed === "new") root.armed = ""
+    }
+
     Connections {
         target: Nilo
         function onConfirmChanged() {
@@ -153,7 +171,7 @@ Item {
             return false;
         }
         if (view === "chat") {
-            if ((event.modifiers & Qt.ControlModifier) && k === Qt.Key_N) { Nilo.reset(); return true; }
+            if ((event.modifiers & Qt.ControlModifier) && k === Qt.Key_N) { root.renew(); return true; }
             if ((event.modifiers & Qt.ControlModifier) && k === Qt.Key_C && Nilo.busy) { Nilo.stop(); return true; }
             if (k === Qt.Key_PageUp || k === Qt.Key_PageDown) { chat.scroll((k === Qt.Key_PageUp ? -0.8 : 0.8) * chat.height); return true; }
             if (k === Qt.Key_Up || k === Qt.Key_Down) { chat.scroll(k === Qt.Key_Up ? -60 : 60); return true; }
@@ -203,9 +221,10 @@ Item {
 
         CircleButton {
             glyph: Icons.plus
-            label: Lang.niloNew
+            label: root.armed === "new" ? Lang.confirmAgain : Lang.niloNew
+            danger: root.armed === "new"
             visible: root.view === "chat" && Nilo.messages.count > 0
-            onClicked: Nilo.reset()
+            onClicked: root.renew()
         }
 
         CircleButton {

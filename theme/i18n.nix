@@ -138,7 +138,7 @@
 
 		nilo = "Nilo";
 		niloAsk = "Pregúntame lo que quieras";
-		niloHint = "[Enter] Preguntar|[Ctrl+N] Nueva conversación|[Esc] Cerrar";
+		niloHint = "[Enter] Preguntar|[Ctrl+N] [Ctrl+N] Nueva conversación|[Esc] Cerrar";
 		niloHintBusy = "[Ctrl+C] Parar|[Esc] Cerrar, te aviso al acabar";
 		niloHintOff = "Borra el [?] para volver|[Esc] Cerrar";
 		niloHintFailed = "[Enter] Reintentar|Borra el [?] para volver|[Esc] Cerrar";
@@ -996,7 +996,7 @@
 
 		nilo = "Nilo";
 		niloAsk = "Ask me anything";
-		niloHint = "[Enter] Ask|[Ctrl+N] New conversation|[Esc] Close";
+		niloHint = "[Enter] Ask|[Ctrl+N] [Ctrl+N] New conversation|[Esc] Close";
 		niloHintBusy = "[Ctrl+C] Stop|[Esc] Close, I'll tell you when I'm done";
 		niloHintOff = "Delete the [?] to go back|[Esc] Close";
 		niloHintFailed = "[Enter] Retry|Delete the [?] to go back|[Esc] Close";

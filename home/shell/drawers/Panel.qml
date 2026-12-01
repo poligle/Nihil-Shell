@@ -65,15 +65,22 @@ Item {
         updatePassword.clear();
     }
 
-    function session(name: string, command: var): void {
-        if (armed === name) {
+    // Leaving the session, and clearing the notifications, take a second click within 3 s.
+    function confirmed(what: string): bool {
+        if (armed === what) {
             armed = "";
-            Drawers.close();
-            Quickshell.execDetached(command);
-        } else {
-            armed = name;
-            disarm.restart();
+            return true;
         }
+        armed = what;
+        disarm.restart();
+        return false;
+    }
+
+    function session(name: string, command: var): void {
+        if (!confirmed(name))
+            return;
+        Drawers.close();
+        Quickshell.execDetached(command);
     }
 
     Timer {
@@ -393,7 +400,15 @@ Item {
 
                     Label { text: Lang.notifications.arg(Notifs.history.length) }
                     Item { Layout.fillWidth: true }
-                    CircleButton { glyph: Icons.broom; label: Lang.clear; size: 28; visible: Notifs.history.length > 0; onClicked: Notifs.clear() }
+                    CircleButton {
+                        readonly property bool armed: root.armed === "notifications"
+                        glyph: Icons.broom
+                        label: armed ? Lang.confirmTo.arg(Lang.clear.toLocaleLowerCase()) : Lang.clear
+                        danger: armed
+                        size: 28
+                        visible: Notifs.history.length > 0
+                        onClicked: if (root.confirmed("notifications")) Notifs.clear()
+                    }
                 }
 
                 Repeater {
@@ -544,9 +559,9 @@ Item {
 
         Label {
             Layout.fillWidth: true
-            text: root.armed !== "" ? Lang.confirmTo.arg(root.armedName.toLowerCase()) : Updates.summary
-            color: root.armed !== "" ? Tokens.ink : Tokens.muted
-            opacity: root.armed !== "" || updateButton.hovered ? 1 : 0
+            text: root.armedName !== "" ? Lang.confirmTo.arg(root.armedName.toLowerCase()) : Updates.summary
+            color: root.armedName !== "" ? Tokens.ink : Tokens.muted
+            opacity: root.armedName !== "" || updateButton.hovered ? 1 : 0
         }
     }
 }

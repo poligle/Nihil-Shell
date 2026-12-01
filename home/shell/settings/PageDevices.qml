@@ -11,6 +11,26 @@ Flickable {
 
     readonly property bool wanted: Machine.get("deck.enable", false)
 
+    // Forgetting a device takes a second click within 3 s, as on the task board: to come back, it
+    // has to pair again, with the QR.
+    property string armed: ""
+
+    function confirmed(what: string): bool {
+        if (armed === what) {
+            armed = "";
+            return true;
+        }
+        armed = what;
+        disarm.restart();
+        return false;
+    }
+
+    Timer {
+        id: disarm
+        interval: 3000
+        onTriggered: page.armed = ""
+    }
+
     contentHeight: column.implicitHeight + 24
     clip: true
     boundsBehavior: Flickable.StopAtBounds
@@ -184,11 +204,13 @@ Flickable {
 
                 KeyButton {
                     id: forget
+                    readonly property bool armed: page.armed === device.modelData.id
                     anchors.right: parent.right
                     anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
-                    text: Lang.deckForget
-                    onClicked: Deck.forget(device.modelData.id)
+                    text: armed ? Lang.confirmTo.arg(Lang.deckForget.toLocaleLowerCase()) : Lang.deckForget
+                    danger: armed
+                    onClicked: if (page.confirmed(device.modelData.id)) Deck.forget(device.modelData.id)
                 }
             }
         }
