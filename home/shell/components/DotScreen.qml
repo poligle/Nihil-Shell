@@ -7,7 +7,7 @@ Item {
 
     property string source: ""
     property int pitch: 5
-    property int radius: 14
+    property int radius: Tokens.radiusCard
     readonly property alias status: art.status
 
     // The dots, as paths: each on a pixel's centre and an odd number of pixels across, with a pixel

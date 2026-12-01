@@ -135,7 +135,7 @@ Item {
             width: Math.round(root.cardW * fraction)
             height: Math.round(ListView.view.height * fraction)
             y: Math.round((ListView.view.height - height) / 2)
-            radius: 14
+            radius: Tokens.radiusCard
             color: Tokens.surface
             border.width: chosen ? 2 : 1
             border.color: chosen ? Tokens.ink : area.containsMouse ? Tokens.muted : Tokens.line

@@ -174,7 +174,7 @@ Item {
             GridLayout {
                 Layout.fillWidth: true
                 columns: 3
-                rowSpacing: 6
+                rowSpacing: Tokens.gridGap
                 columnSpacing: 0
 
                 Tile {
@@ -450,7 +450,7 @@ Item {
                             Layout.fillWidth: true
                             text: commit.modelData.subject
                             color: Tokens.dim
-                            font.pixelSize: 12
+                            font.pixelSize: Tokens.textCaption
                         }
                     }
                 }

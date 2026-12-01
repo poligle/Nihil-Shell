@@ -18,7 +18,7 @@ Surface {
 
     implicitWidth: label.implicitWidth + 28
     implicitHeight: 36
-    radius: 8
+    radius: Tokens.radiusControl
     activeFocusOnTab: true
     color: accent && !danger ? Tokens.ink : area.containsMouse ? Tokens.raised : Tokens.surface
     border.width: 1

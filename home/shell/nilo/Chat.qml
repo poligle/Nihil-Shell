@@ -19,7 +19,7 @@ Item {
         (height - faceRoom - (empty.visible ? empty.implicitHeight : down.implicitHeight)) / 2 + faceRoom)
 
     readonly property var voices: ({ ink: String(Tokens.ink), dim: String(Tokens.dim), code: String(Tokens.code),
-                                     surface: String(Tokens.surface), mono: Tokens.fontMono, icons: Tokens.fontIcons })
+                                     surface: String(Tokens.surface), mono: Tokens.fontMono, icons: Tokens.fontIcons, size: Tokens.textLarge })
 
     function scroll(step: real): void {
         follow = false;
@@ -220,7 +220,7 @@ Item {
             wrapMode: Text.WordWrap
             elide: Text.ElideNone
             text: empty.greeting
-            font.pixelSize: 28
+            font.pixelSize: Tokens.textDisplay
         }
 
         Txt {
@@ -229,7 +229,7 @@ Item {
                 : parent.downloading ? Lang.niloDownloadingModel.arg(Nilo.settings.model).arg(Math.floor(Nilo.pull.progress * 100))
                 : Lang.niloErrModel.arg(Nilo.settings.model ?? "")
             color: Tokens.dim
-            font.pixelSize: 15
+            font.pixelSize: Tokens.textLarge
         }
 
         Item {
@@ -291,7 +291,7 @@ Item {
                     height: 28
                     text: modelData.text
                     color: tryArea.containsMouse ? Tokens.ink : Tokens.dim
-                    font.pixelSize: 13
+                    font.pixelSize: Tokens.textSmall
 
                     Behavior on color { ColorAnimation { duration: Tokens.animFast } }
 
@@ -322,7 +322,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             text: Nilo.startingOllama ? Lang.niloOllamaStarting : Lang.niloOllamaDown
             color: Tokens.dim
-            font.pixelSize: 15
+            font.pixelSize: Tokens.textLarge
         }
 
         Txt {
@@ -331,7 +331,7 @@ Item {
             text: root.unitLine()
             color: Tokens.muted
             font.family: Tokens.fontMono
-            font.pixelSize: 12
+            font.pixelSize: Tokens.textCaption
         }
 
         Column {
@@ -350,7 +350,7 @@ Item {
                     horizontalAlignment: Text.AlignHCenter
                     color: Tokens.muted
                     font.family: Tokens.fontMono
-                    font.pixelSize: 11
+                    font.pixelSize: Tokens.textLabel
                     wrapMode: Text.WrapAnywhere
                     maximumLineCount: 2
                 }
@@ -365,7 +365,7 @@ Item {
             color: Tokens.dim
             wrapMode: Text.Wrap
             elide: Text.ElideNone
-            font.pixelSize: 13
+            font.pixelSize: Tokens.textSmall
         }
 
         Item { width: 1; height: 2 }
@@ -383,7 +383,7 @@ Item {
             text: Lang.niloOllamaHelp
             color: Tokens.muted
             font.family: Tokens.fontMono
-            font.pixelSize: 11
+            font.pixelSize: Tokens.textLabel
         }
     }
 
@@ -447,7 +447,7 @@ Item {
                             text: "›"
                             color: Tokens.muted
                             font.family: Tokens.fontMono
-                            font.pixelSize: 15
+                            font.pixelSize: Tokens.textSmall
                         }
 
                         Txt {
@@ -456,7 +456,7 @@ Item {
                             color: Tokens.dim
                             wrapMode: Text.Wrap
                             elide: Text.ElideNone
-                            font.pixelSize: 14
+                            font.pixelSize: Tokens.textBody
                         }
                     }
 
@@ -465,7 +465,7 @@ Item {
                         visible: entry.name === "ipc"
                         text: Lang.niloAskedBy
                         color: Tokens.muted
-                        font.pixelSize: 12
+                        font.pixelSize: Tokens.textCaption
                     }
                 }
             }
@@ -505,7 +505,7 @@ Item {
                                     wrapMode: Text.Wrap
                                     color: Tokens.ink
                                     font.family: Tokens.fontSans
-                                    font.pixelSize: 15
+                                    font.pixelSize: Tokens.textLarge
                                     lineHeight: 1.3
                                     // Only the web: a reply's link can't open a file or another program.
                                     onLinkActivated: link => {
@@ -528,7 +528,7 @@ Item {
                                         y: pointer.point.position.y + 18
                                         width: destination.implicitWidth + 16
                                         height: destination.implicitHeight + 8
-                                        radius: 8
+                                        radius: Tokens.radiusControl
                                         color: Tokens.surface
                                         border.width: 1
                                         border.color: Tokens.line
@@ -600,8 +600,8 @@ Item {
                                 running: entry.status === "running"
                                 loops: Animation.Infinite
                                 onRunningChanged: if (!running) dot.opacity = 1
-                                NumberAnimation { to: 0.2; duration: 420 }
-                                NumberAnimation { to: 1; duration: 420 }
+                                NumberAnimation { to: 0.2; duration: Tokens.animPulse }
+                                NumberAnimation { to: 1; duration: Tokens.animPulse }
                             }
                         }
 
@@ -611,7 +611,7 @@ Item {
                             text: root.toolText(entry.name, entry.status, entry.info)
                             color: entry.status === "failed" ? Tokens.ink : entry.status === "running" ? Tokens.dim : Tokens.muted
                             font.family: Tokens.fontMono
-                            font.pixelSize: 11
+                            font.pixelSize: Tokens.textLabel
                         }
                     }
 
@@ -620,7 +620,7 @@ Item {
                         visible: entry.name === "run_command" && entry.text !== ""
                         width: Math.min(entry.width - 16, 620)
                         height: visible ? output.implicitHeight + 16 : 0
-                        radius: 10
+                        radius: Tokens.radiusRow
                         color: Tokens.black
                         border.width: 1
                         border.color: Tokens.line
@@ -634,7 +634,7 @@ Item {
                             textFormat: Text.PlainText
                             color: entry.status === "running" ? Tokens.dim : Tokens.muted
                             font.family: Tokens.fontMono
-                            font.pixelSize: 11
+                            font.pixelSize: Tokens.textLabel
                             wrapMode: Text.WrapAnywhere
                             elide: Text.ElideNone
                             maximumLineCount: 8
@@ -666,7 +666,7 @@ Item {
 
                     width: Math.min(entry.width, 620)
                     height: content.implicitHeight + 32
-                    radius: 18
+                    radius: Tokens.radiusCard
                     color: Tokens.surface
                     border.width: 1
                     border.color: isArmed || (open && risky) ? Tokens.interrupt : Tokens.line
@@ -701,14 +701,14 @@ Item {
                                 : (card.facts.repo ?? "") + " (" + (card.facts.branch ?? "") + ")" + (card.facts.remote ? "  →  " + card.facts.remote : "")
                             color: Tokens.dim
                             font.family: Tokens.fontMono
-                            font.pixelSize: 12
+                            font.pixelSize: Tokens.textCaption
                         }
 
                         Surface {
                             visible: card.command || card.desktop && (card.facts.text ?? card.facts.keys ?? "") !== ""
                             width: parent.width
                             height: visible ? commandText.implicitHeight + 20 : 0
-                            radius: 12
+                            radius: Tokens.radiusRow
                             color: Tokens.black
                             border.width: 1
                             border.color: Tokens.line
@@ -723,7 +723,7 @@ Item {
                                 textFormat: Text.PlainText
                                 color: Tokens.ink
                                 font.family: Tokens.fontMono
-                                font.pixelSize: 12
+                                font.pixelSize: Tokens.textCaption
                                 wrapMode: Text.WrapAnywhere
                                 elide: Text.ElideNone
                             }
@@ -745,7 +745,7 @@ Item {
                             color: Tokens.dim
                             wrapMode: Text.Wrap
                             elide: Text.ElideNone
-                            font.pixelSize: 13
+                            font.pixelSize: Tokens.textSmall
                         }
 
                         Row {
@@ -770,7 +770,7 @@ Item {
                             visible: card.file
                             width: parent.width
                             height: visible ? lines.implicitHeight + 20 : 0
-                            radius: 12
+                            radius: Tokens.radiusRow
                             color: Tokens.black
                             border.width: 1
                             border.color: Tokens.line
@@ -780,6 +780,7 @@ Item {
                                 x: 12
                                 y: 10
                                 width: parent.width - 24
+                                // A diff's lines close together, as in an editor.
                                 spacing: 1
 
                                 Repeater {
@@ -792,7 +793,7 @@ Item {
                                             : (modelData.t === "+" ? "+ " : modelData.t === "-" ? "− " : "  ") + modelData.s.replace(/\t/g, "    ")
                                         color: modelData.t === "+" ? Tokens.ink : modelData.t === "-" ? Tokens.dim : Tokens.muted
                                         font.family: Tokens.fontMono
-                                        font.pixelSize: 12
+                                        font.pixelSize: Tokens.textCaption
                                         font.strikeout: modelData.t === "-"
                                         wrapMode: Text.WrapAnywhere
                                         elide: Text.ElideNone
@@ -804,7 +805,7 @@ Item {
                                     text: Case.count(card.diff.length - Nilo.cardLines, Lang.confirmMoreLinesOne, Lang.confirmMoreLines)
                                     color: Tokens.muted
                                     font.family: Tokens.fontMono
-                                    font.pixelSize: 12
+                                    font.pixelSize: Tokens.textCaption
                                     topPadding: 4
                                 }
                             }
@@ -824,7 +825,7 @@ Item {
                                     text: modelData
                                     color: Tokens.muted
                                     font.family: Tokens.fontMono
-                                    font.pixelSize: 12
+                                    font.pixelSize: Tokens.textCaption
                                 }
                             }
 
@@ -835,7 +836,7 @@ Item {
                                 text: Lang.confirmMore.arg(rest)
                                 color: Tokens.muted
                                 font.family: Tokens.fontMono
-                                font.pixelSize: 12
+                                font.pixelSize: Tokens.textCaption
                             }
 
                             Txt {
@@ -843,7 +844,7 @@ Item {
                                 text: Case.count(card.facts.ahead ?? 0, Lang.confirmAheadOne, Lang.confirmAhead)
                                 color: Tokens.muted
                                 font.family: Tokens.fontMono
-                                font.pixelSize: 12
+                                font.pixelSize: Tokens.textCaption
                             }
                         }
 
@@ -854,7 +855,7 @@ Item {
                             color: Tokens.ink
                             wrapMode: Text.Wrap
                             elide: Text.ElideNone
-                            font.pixelSize: 14
+                            font.pixelSize: Tokens.textBody
                             topPadding: 4
                         }
 
@@ -865,7 +866,7 @@ Item {
                             textFormat: Text.PlainText
                             color: Tokens.muted
                             font.family: Tokens.fontMono
-                            font.pixelSize: 11
+                            font.pixelSize: Tokens.textLabel
                         }
 
                         Item { width: 1; height: 4 }

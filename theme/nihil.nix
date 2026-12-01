@@ -55,6 +55,41 @@ in
 		icons = "JetBrainsMono Nerd Font";  # Material Design glyphs (nf-md)
 	};
 
+	# Text sizes, in pixels.
+	type =
+	{
+		label   = 11;   # labels and metadata, in Space Mono
+		caption = 12;   # what goes under or beside the rest
+		small   = 13;   # text where room is short: fields, menus, what went wrong
+		body    = 14;
+		large   = 16;   # titles of cards and rows, text to be read at length
+		heading = 22;   # a page's title
+		display = 28;   # a greeting
+	};
+
+	# Doto's sizes that repeat; a clock is as big as its place.
+	dots =
+	{
+		small = 20;   # the bar's clock, a level, a name over a page
+		title = 34;   # a title of one word
+		large = 56;   # a figure or a word that fills a page
+	};
+
+	radius =
+	{
+		small   = 6;    # tooltips and thumbnails
+		control = 8;    # fields, keys and the rows of a menu
+		row     = 10;   # rows of a list
+		card    = 14;   # cards inside drawers and pages
+	};
+
+	space =
+	{
+		rowPadding   = 16;   # from a row's sides to what's in it
+		fieldPadding = 12;   # from a field's or a menu's sides to its text
+		gridGap      = 6;    # between the keys, chips and tiles of a grid
+	};
+
 	frame =
 	{
 		thickness        = 8;
@@ -80,5 +115,6 @@ in
 		normal = 240;
 		drawer = 320;
 		slow   = 480;
+		pulse  = 600;   # each way, a light that says something is under way
 	};
 }

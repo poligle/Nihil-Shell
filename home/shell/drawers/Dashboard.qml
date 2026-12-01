@@ -64,7 +64,7 @@ Item {
                     Layout.fillWidth: true
                     text: Case.sentence(clock.date.toLocaleString(Qt.locale(Lang.locale), Lang.dateLong))
                     color: Tokens.dim
-                    font.pixelSize: 15
+                    font.pixelSize: Tokens.textLarge
                 }
 
                 Item {
@@ -111,7 +111,7 @@ Item {
                         Txt {
                             Layout.fillWidth: true
                             text: Media.title
-                            font.pixelSize: 17
+                            font.pixelSize: Tokens.textLarge
                             font.weight: Font.Medium
                         }
 

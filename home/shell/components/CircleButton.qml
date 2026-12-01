@@ -101,7 +101,7 @@ Surface {
         y: below ? parent.height + 8 : -height - 8
         width: words.implicitWidth + 16
         height: words.implicitHeight + 8
-        radius: 6
+        radius: Tokens.radiusSmall
         color: Tokens.raised
         border.width: 1
         border.color: Tokens.line

@@ -19,7 +19,7 @@ Surface {
     readonly property string image: Notifs.picture(notification?.image ?? "")
 
     implicitHeight: content.implicitHeight + 28
-    radius: popup ? Tokens.windowRadius : 18
+    radius: popup ? Tokens.windowRadius : Tokens.radiusCard
     color: Tokens.black
     border.width: 1
     property color borderTint: hover.hovered ? Tokens.muted : Tokens.line
@@ -109,7 +109,7 @@ Surface {
                 Txt {
                     Layout.fillWidth: true
                     text: root.notification?.summary ?? ""
-                    font.pixelSize: 15
+                    font.pixelSize: Tokens.textLarge
                     font.weight: Font.Medium
                 }
 
@@ -118,7 +118,7 @@ Surface {
                     text: Notifs.markup(root.notification?.body ?? "")
                     visible: text !== ""
                     color: Tokens.dim
-                    font.pixelSize: 13
+                    font.pixelSize: Tokens.textSmall
                     wrapMode: Text.Wrap
                     maximumLineCount: root.popup ? 4 : 2
                     textFormat: Text.StyledText
@@ -140,7 +140,7 @@ Surface {
             Layout.fillWidth: true
             Layout.topMargin: 4
             visible: root.actions.length > 0
-            spacing: 6
+            spacing: Tokens.gridGap
 
             Repeater {
                 model: root.actions

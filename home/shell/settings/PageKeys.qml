@@ -168,7 +168,7 @@ Flickable {
 
         Flow {
             width: parent.width
-            spacing: 6
+            spacing: Tokens.gridGap
 
             Repeater {
                 model: page.modifiers
@@ -225,12 +225,12 @@ Flickable {
 
         Surface {
             anchors.fill: parent
-            radius: 10
+            radius: Tokens.radiusRow
             color: row.open || area.containsMouse ? Tokens.raised : "transparent"
         }
 
         Txt {
-            x: 16
+            x: Tokens.rowPadding
             y: 12
             text: row.title
             color: row.open ? Tokens.ink : Tokens.dim
@@ -238,12 +238,12 @@ Flickable {
 
         Txt {
             anchors.right: parent.right
-            anchors.rightMargin: 16
+            anchors.rightMargin: Tokens.rowPadding
             y: 12
             text: row.combo ? Case.keys(row.combo) : Lang.cfgKeyNone
             color: row.combo ? Tokens.ink : Tokens.muted
             font.family: Tokens.fontMono
-            font.pixelSize: 13
+            font.pixelSize: Tokens.textSmall
         }
 
         MouseArea {
@@ -259,9 +259,9 @@ Flickable {
         Item {
             id: holder
             visible: row.open
-            x: 16
+            x: Tokens.rowPadding
             y: 44
-            width: parent.width - 32
+            width: parent.width - 2 * Tokens.rowPadding
             height: childrenRect.height
 
             Loader {
@@ -309,7 +309,7 @@ Flickable {
 
                         Flow {
                             width: parent.width
-                            spacing: 6
+                            spacing: Tokens.gridGap
 
                             KeyButton {
                                 text: Lang.cfgKeySave
@@ -375,7 +375,7 @@ Flickable {
 
                         Flow {
                             width: parent.width
-                            spacing: 6
+                            spacing: Tokens.gridGap
 
                             KeyButton {
                                 text: Lang.cfgKeySave

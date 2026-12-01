@@ -60,7 +60,7 @@ Item {
             text: "› " + Nilo.peekQuestion.replace(/\s+/g, " ")
             textFormat: Text.PlainText
             color: Tokens.muted
-            font.pixelSize: 13
+            font.pixelSize: Tokens.textSmall
         }
 
         Item {
@@ -86,7 +86,7 @@ Item {
                 wrapMode: Text.Wrap
                 color: Tokens.ink
                 font.family: Tokens.fontSans
-                font.pixelSize: 14
+                font.pixelSize: Tokens.textBody
                 lineHeight: 1.25
             }
         }
@@ -95,7 +95,7 @@ Item {
             visible: root.confirming
             width: parent.width
             height: visible ? waiting.implicitHeight + 20 : 0
-            radius: 12
+            radius: Tokens.radiusCard
             color: Tokens.surface
             border.width: 1
             border.color: root.risky ? Tokens.interrupt : Tokens.line
@@ -109,7 +109,7 @@ Item {
                 textFormat: Text.PlainText
                 color: Tokens.ink
                 font.family: Tokens.fontMono
-                font.pixelSize: 12
+                font.pixelSize: Tokens.textCaption
                 wrapMode: Text.WrapAnywhere
                 elide: Text.ElideNone
                 maximumLineCount: 6

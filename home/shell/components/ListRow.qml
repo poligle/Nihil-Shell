@@ -33,7 +33,7 @@ Surface {
 
     Layout.fillWidth: true
     implicitHeight: 44
-    radius: 10
+    radius: Tokens.radiusRow
     color: chosen || hover.hovered ? Tokens.raised : "transparent"
     border.width: danger ? 1 : 0
     border.color: Tokens.interrupt
@@ -65,8 +65,8 @@ Surface {
 
     RowLayout {
         anchors.fill: parent
-        anchors.leftMargin: 16
-        anchors.rightMargin: 16
+        anchors.leftMargin: Tokens.rowPadding
+        anchors.rightMargin: Tokens.rowPadding
         spacing: 10
 
         Rectangle {
@@ -120,8 +120,8 @@ Surface {
             SequentialAnimation on opacity {
                 running: item.busy
                 loops: Animation.Infinite
-                NumberAnimation { from: 1; to: 0.2; duration: 600; easing.type: Easing.InOutSine }
-                NumberAnimation { from: 0.2; to: 1; duration: 600; easing.type: Easing.InOutSine }
+                NumberAnimation { from: 1; to: 0.2; duration: Tokens.animPulse; easing.type: Easing.InOutSine }
+                NumberAnimation { from: 0.2; to: 1; duration: Tokens.animPulse; easing.type: Easing.InOutSine }
             }
         }
     }

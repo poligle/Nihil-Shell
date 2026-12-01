@@ -63,7 +63,7 @@ Item {
         visible: Clipboard.items.length === 0
         text: Lang.clipEmpty
         color: Tokens.muted
-        font.pixelSize: 13
+        font.pixelSize: Tokens.textSmall
     }
 
     // An entry's words under the title: the list reaches out by the 16 its rows keep inside.
@@ -113,8 +113,8 @@ Item {
 
             RowLayout {
                 anchors.fill: parent
-                anchors.leftMargin: 16
-                anchors.rightMargin: 16
+                anchors.leftMargin: Tokens.rowPadding
+                anchors.rightMargin: Tokens.rowPadding
                 spacing: 14
 
                 Rectangle {
@@ -131,7 +131,7 @@ Item {
 
                     Surface {
                         anchors.fill: parent
-                        radius: 6
+                        radius: Tokens.radiusSmall
                         color: Tokens.surface
                     }
 
@@ -162,7 +162,7 @@ Item {
                     Rectangle {
                         id: corners
                         anchors.fill: parent
-                        radius: 6
+                        radius: Tokens.radiusSmall
                         visible: false
                         layer.enabled: true
                     }
@@ -186,7 +186,7 @@ Item {
                     maximumLineCount: 2
                     lineHeight: 1.15
                     font.family: row.kind === "colour" || row.kind === "image" ? Tokens.fontMono : Tokens.fontSans
-                    font.pixelSize: row.kind === "colour" || row.kind === "image" ? 12 : 13
+                    font.pixelSize: row.kind === "colour" || row.kind === "image" ? Tokens.textCaption : Tokens.textSmall
                 }
 
                 // Delete forgets the chosen one from the keyboard: Tab stays with the list.

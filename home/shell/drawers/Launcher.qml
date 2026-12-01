@@ -207,7 +207,7 @@ Item {
         y: Tokens.drawerPaddingTop + root.niloP * (root.height - height - 50 - Tokens.drawerPaddingTop)
         width: parent.width - 2 * Tokens.drawerPadding
         height: 48
-        radius: 12
+        radius: Tokens.radiusCard
         color: Tokens.surface
         border.width: 1
         border.color: input.activeFocus ? Tokens.muted : Tokens.line
@@ -240,8 +240,8 @@ Item {
             }
             anchors.left: searchIcon.right
             anchors.right: modeLabel.left
-            anchors.leftMargin: 12
-            anchors.rightMargin: 12
+            anchors.leftMargin: Tokens.fieldPadding
+            anchors.rightMargin: Tokens.fieldPadding
             anchors.verticalCenter: parent.verticalCenter
             background: null
             color: Tokens.ink
@@ -251,7 +251,7 @@ Item {
             placeholderText: Lang.search
             placeholderTextColor: Tokens.muted
             font.family: Tokens.fontMono
-            font.pixelSize: 14
+            font.pixelSize: Tokens.textSmall
             onTextChanged: root.query = text
             onAccepted: root.accept()
             Keys.onEscapePressed: if (!(root.niloMode && niloView.back())) Drawers.close()
@@ -267,7 +267,7 @@ Item {
                 text: Lang.niloAsk
                 color: Tokens.muted
                 font.family: Tokens.fontMono
-                font.pixelSize: 14
+                font.pixelSize: Tokens.textSmall
             }
 
             TextMetrics {
@@ -319,7 +319,7 @@ Item {
             Surface {
                 anchors.fill: parent
                 anchors.margins: 4
-                radius: 18
+                radius: Tokens.radiusCard
                 color: cell.selected ? Tokens.raised : "transparent"
                 border.width: cell.selected ? 1 : 0
                 border.color: Tokens.line
@@ -440,7 +440,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
             text: root.result || "0"
-            font.pixelSize: 56
+            font.pixelSize: Tokens.dotLarge
             color: root.result ? Tokens.ink : Tokens.faint
         }
     }

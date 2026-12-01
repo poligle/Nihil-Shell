@@ -12,7 +12,7 @@ Item {
     property string shownText: ""
     property var going: ({ kind: "" })
     readonly property bool has: (root.shown.id ?? "") !== ""
-    readonly property real radius: 14
+    readonly property real radius: Tokens.radiusCard
     readonly property real pitch: 7
     // Its keys show under the pointer, and with the focus: Tab, or a touch held.
     readonly property bool over: pointer.containsMouse || dropArea.containsDrag || keys.hovered || root.activeFocus
@@ -145,8 +145,8 @@ Item {
 
     ParallelAnimation {
         id: arrive
-        NumberAnimation { target: content; property: "scale"; from: 0.82; to: 1; duration: 320; easing.type: Easing.OutCubic }
-        NumberAnimation { target: content; property: "opacity"; from: 0; to: 1; duration: 240; easing.type: Easing.OutCubic }
+        NumberAnimation { target: content; property: "scale"; from: 0.82; to: 1; duration: Tokens.animDrawer; easing.type: Easing.OutCubic }
+        NumberAnimation { target: content; property: "opacity"; from: 0; to: 1; duration: Tokens.animNormal; easing.type: Easing.OutCubic }
     }
 
     SequentialAnimation {
@@ -326,7 +326,7 @@ Item {
             anchors.fill: parent
             anchors.margins: 12
             anchors.topMargin: 30
-            radius: 6
+            radius: Tokens.radiusSmall
             color: "transparent"
             visible: view.item.kind === "image"
 
@@ -347,7 +347,7 @@ Item {
             visible: view.item.kind === "text"
             text: view.text
             color: view.lit ? Tokens.ink : Tokens.dim
-            font.pixelSize: 12
+            font.pixelSize: Tokens.textCaption
             verticalAlignment: Text.AlignTop
             wrapMode: Text.Wrap
             maximumLineCount: 3
@@ -380,7 +380,7 @@ Item {
                     width: parent.width
                     text: view.item.name ?? ""
                     color: view.lit ? Tokens.ink : Tokens.dim
-                    font.pixelSize: 13
+                    font.pixelSize: Tokens.textSmall
                 }
 
                 Label {

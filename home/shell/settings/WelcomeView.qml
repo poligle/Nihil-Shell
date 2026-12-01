@@ -127,7 +127,7 @@ Item {
             Txt {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
-                font.pixelSize: 28
+                font.pixelSize: Tokens.textDisplay
                 text: root.firstName !== "" ? Lang.welHello.arg(root.firstName) : Lang.welHelloAnon
             }
 
@@ -137,7 +137,7 @@ Item {
                 wrapMode: Text.WordWrap
                 elide: Text.ElideNone
                 color: Tokens.dim
-                font.pixelSize: 15
+                font.pixelSize: Tokens.textLarge
                 text: Lang.welHelloBody
             }
         }
@@ -169,7 +169,7 @@ Item {
                     Txt {
                         text: Case.keys(modelData.key)
                         font.family: Tokens.fontMono
-                        font.pixelSize: 13
+                        font.pixelSize: Tokens.textSmall
                     }
                 }
             }
@@ -226,7 +226,7 @@ Item {
                             anchors.rightMargin: 12
                             anchors.verticalCenter: parent.verticalCenter
                             text: bind.modelData.what
-                            font.pixelSize: 14
+                            font.pixelSize: Tokens.textBody
                         }
 
                         Txt {
@@ -238,7 +238,7 @@ Item {
                             text: Case.keys(bind.modelData.key)
                             color: Tokens.dim
                             font.family: Tokens.fontMono
-                            font.pixelSize: 13
+                            font.pixelSize: Tokens.textSmall
                         }
 
                         Rectangle {
@@ -283,7 +283,7 @@ Item {
             DotText {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: Lang.welDoneTitle
-                font.pixelSize: 56
+                font.pixelSize: Tokens.dotLarge
             }
 
             Txt {
@@ -292,7 +292,7 @@ Item {
                 wrapMode: Text.WordWrap
                 elide: Text.ElideNone
                 color: Tokens.dim
-                font.pixelSize: 15
+                font.pixelSize: Tokens.textLarge
                 text: root.asking ? Lang.welDoneApply : Lang.welDoneBody
             }
 

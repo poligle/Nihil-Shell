@@ -44,7 +44,7 @@ Scope {
     // The note being written, by name, in its sheet over the windows; "" while none is.
     property string writing: ""
     readonly property var noteVoices: ({ ink: String(Tokens.ink), dim: String(Tokens.dim), code: String(Tokens.code), surface: String(Tokens.surface),
-                                         mono: Tokens.fontMono, icons: Tokens.fontIcons, breaks: true, tasks: true, size: 13, line: 1.25 })
+                                         mono: Tokens.fontMono, icons: Tokens.fontIcons, breaks: true, tasks: true, size: Tokens.textSmall, line: 1.25 })
 
     function write(name: string): void {
         if (Machine.arranging || root.target === null)
@@ -212,14 +212,14 @@ Scope {
         property string reading: ""
         property bool alert: false
         // Its name's size, bigger in a card made small; its figure's, and their columns, with it.
-        property real fine: 11
-        readonly property real figure: Math.max(12, gauge.fine)
+        property real fine: Tokens.textLabel
+        readonly property real figure: Math.max(Tokens.textCaption, gauge.fine)
 
         Layout.fillWidth: true
         spacing: 10
 
         Label {
-            Layout.preferredWidth: Math.ceil(36 * gauge.fine / 11)
+            Layout.preferredWidth: Math.ceil(36 * gauge.fine / Tokens.textLabel)
             text: gauge.name
             font.pixelSize: gauge.fine
         }
@@ -235,7 +235,7 @@ Scope {
         }
 
         Txt {
-            Layout.preferredWidth: Math.ceil(40 * gauge.figure / 12)
+            Layout.preferredWidth: Math.ceil(40 * gauge.figure / Tokens.textCaption)
             horizontalAlignment: Text.AlignRight
             text: gauge.reading
             color: Tokens.dim
@@ -265,7 +265,7 @@ Scope {
         readonly property real size: card.free ? 1 : card.times
         // Its smallest text, as it's drawn before the card's own scale: 11 pixels on the screen at
         // the least, however small the card is made.
-        readonly property real fine: 11 / Math.min(1, card.size)
+        readonly property real fine: Tokens.textLabel / Math.min(1, card.size)
         // While it's dragged: where the pointer took it, in the desk and on the card, and how far it
         // has gone since. Over the cross it shrinks towards the pointer.
         property point grab: Qt.point(0, 0)
@@ -567,7 +567,7 @@ Scope {
                     horizontalAlignment: Text.AlignHCenter
                     text: Case.sentence(clock.date.toLocaleString(Qt.locale(Lang.locale), Lang.dateLong))
                     color: Tokens.dim
-                    font.pixelSize: 15
+                    font.pixelSize: Tokens.textLarge
                 }
             }
 
@@ -634,7 +634,7 @@ Scope {
                                 anchors.centerIn: parent
                                 text: Case.sentence(Qt.locale(Lang.locale).dayName((calendarCard.first + weekday.index) % 7, Locale.NarrowFormat))
                                 color: Tokens.muted
-                                font.pixelSize: 11
+                                font.pixelSize: Tokens.textCaption
                             }
                         }
                     }
@@ -655,6 +655,7 @@ Scope {
                             // keeps its room.
                             opacity: date.index < 35 || calendarCard.days[35].inMonth ? 1 : 0
 
+                            // The day and its circle a little up, for the dot under them.
                             Rectangle {
                                 anchors.centerIn: parent
                                 anchors.verticalCenterOffset: -2
@@ -670,7 +671,7 @@ Scope {
                                 anchors.verticalCenterOffset: -2
                                 text: date.day.d
                                 color: date.isToday ? Tokens.black : date.day.inMonth ? Tokens.ink : Tokens.muted
-                                font.pixelSize: 12
+                                font.pixelSize: Tokens.textCaption
                             }
 
                             Rectangle {
@@ -720,13 +721,13 @@ Scope {
                                     Layout.preferredWidth: 96
                                     text: coming.event !== null ? Calendar.when(coming.event, calendarCard.now.getTime() / 1000) : ""
                                     color: Tokens.dim
-                                    font.pixelSize: 12
+                                    font.pixelSize: Tokens.textCaption
                                 }
 
                                 Txt {
                                     Layout.fillWidth: true
                                     text: coming.event !== null ? Calendar.title(coming.event) : ""
-                                    font.pixelSize: 12
+                                    font.pixelSize: Tokens.textCaption
                                 }
                             }
                         }
@@ -747,7 +748,7 @@ Scope {
                             visible: calendarCard.next.length === 0
                             text: Calendar.any ? Lang.calNothing : Lang.widgetCalendarNone
                             color: Tokens.muted
-                            font.pixelSize: 12
+                            font.pixelSize: Tokens.textCaption
                             wrapMode: Text.WordWrap
                         }
 
@@ -808,7 +809,7 @@ Scope {
                         Layout.preferredHeight: 64
                         source: Media.art
                         pitch: 4
-                        radius: 12
+                        radius: Tokens.radiusCard
                     }
 
                     ColumnLayout {
@@ -825,14 +826,14 @@ Scope {
                             Layout.fillWidth: true
                             text: Media.title
                             font.weight: Font.Medium
-                            font.pixelSize: Math.max(14, mediaCard.fine)
+                            font.pixelSize: Math.max(Tokens.textBody, mediaCard.fine)
                         }
 
                         Txt {
                             Layout.fillWidth: true
                             text: Media.artist
                             color: Tokens.dim
-                            font.pixelSize: Math.max(12, mediaCard.fine)
+                            font.pixelSize: Math.max(Tokens.textCaption, mediaCard.fine)
                             visible: text !== ""
                         }
                     }
@@ -903,7 +904,7 @@ Scope {
                         text: !Weather.placed ? Lang.widgetWeatherNoPlace
                             : weatherCard.forecast !== null ? Weather.skyName(weatherCard.forecast.now.code) : ""
                         color: Tokens.dim
-                        font.pixelSize: Math.max(12, weatherCard.fine)
+                        font.pixelSize: Math.max(Tokens.textCaption, weatherCard.fine)
                     }
 
                     // At the right, by the edge; the hour of what's shown is never cut short.
@@ -947,14 +948,14 @@ Scope {
                         Txt {
                             Layout.alignment: Qt.AlignRight
                             text: Weather.degrees(weatherCard.today.max)
-                            font.pixelSize: Math.max(14, weatherCard.fine)
+                            font.pixelSize: Math.max(Tokens.textBody, weatherCard.fine)
                         }
 
                         Txt {
                             Layout.alignment: Qt.AlignRight
                             text: Weather.degrees(weatherCard.today.min)
                             color: Tokens.dim
-                            font.pixelSize: Math.max(14, weatherCard.fine)
+                            font.pixelSize: Math.max(Tokens.textBody, weatherCard.fine)
                         }
                     }
                 }
@@ -996,13 +997,13 @@ Scope {
 
                                 Txt {
                                     text: Weather.degrees(ahead.modelData.max)
-                                    font.pixelSize: Math.max(12, weatherCard.fine)
+                                    font.pixelSize: Math.max(Tokens.textCaption, weatherCard.fine)
                                 }
 
                                 Txt {
                                     text: Weather.degrees(ahead.modelData.min)
                                     color: Tokens.dim
-                                    font.pixelSize: Math.max(12, weatherCard.fine)
+                                    font.pixelSize: Math.max(Tokens.textCaption, weatherCard.fine)
                                 }
                             }
                         }
@@ -1031,7 +1032,7 @@ Scope {
                         Layout.preferredHeight: 208
                         source: Machine.photoUrl(photoCard.modelData)
                         pitch: 4
-                        radius: 12
+                        radius: Tokens.radiusCard
 
                         Txt {
                             anchors.centerIn: parent
@@ -1039,7 +1040,7 @@ Scope {
                             visible: photo.status === Image.Null || photo.status === Image.Error
                             text: Lang.widgetPhotoHow
                             color: Tokens.dim
-                            font.pixelSize: 13
+                            font.pixelSize: Tokens.textSmall
                             horizontalAlignment: Text.AlignHCenter
                             wrapMode: Text.WordWrap
                             elide: Text.ElideNone
@@ -1272,7 +1273,7 @@ Scope {
                             : Contributions.current && Contributions.total >= 0
                                 ? Lang.widgetGithubTotal.arg(Contributions.total.toLocaleString(Qt.locale(Lang.locale), "f", 0)) : ""
                         color: Tokens.dim
-                        font.pixelSize: Math.max(12, githubCard.fine)
+                        font.pixelSize: Math.max(Tokens.textCaption, githubCard.fine)
                     }
 
                     Item {
@@ -1449,7 +1450,7 @@ Scope {
                         text: Lang.notePlaceholder
                         color: Tokens.muted
                         font.family: Tokens.fontMono
-                        font.pixelSize: 13
+                        font.pixelSize: Tokens.textSmall
                     }
 
                     TextEdit {
@@ -1461,7 +1462,7 @@ Scope {
                         selectionColor: Tokens.ink
                         selectedTextColor: Tokens.black
                         font.family: Tokens.fontMono
-                        font.pixelSize: 13
+                        font.pixelSize: Tokens.textSmall
                         selectByMouse: true
                         Keys.onEscapePressed: root.written()
                         onTextChanged: {

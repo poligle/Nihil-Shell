@@ -167,12 +167,12 @@ Item {
                 selectionColor: Tokens.ink
                 selectedTextColor: Tokens.black
                 font.family: Tokens.fontSans
-                font.pixelSize: 13
+                font.pixelSize: Tokens.textSmall
                 leftPadding: 14
                 rightPadding: 14
                 maximumLength: Tasks.maxLength
                 background: Surface {
-                    radius: 8
+                    radius: Tokens.radiusControl
                     color: field.activeFocus ? Tokens.surface : "transparent"
                     border.width: 1
                     border.color: field.activeFocus ? Tokens.muted : Tokens.line
@@ -257,7 +257,7 @@ Item {
                     Surface {
                         anchors.fill: parent
                         anchors.margins: -6
-                        radius: 14
+                        radius: Tokens.radiusCard
                         color: lane.target ? Tokens.surface : "transparent"
                         border.width: lane.target ? 1 : 0
                         border.color: Tokens.muted
@@ -338,8 +338,9 @@ Item {
                             }
 
                             width: ListView.view.width
+                            // 7 over the text and 7 under it: a task of one line is 30 high.
                             height: Math.max(30, (editing ? editor.implicitHeight : label.implicitHeight) + 14)
-                            radius: 10
+                            radius: Tokens.radiusRow
                             color: hover.hovered ? Tokens.raised : Tokens.surface
                             border.width: 1
                             border.color: Tokens.line
@@ -409,7 +410,7 @@ Item {
                                 wrapMode: Text.Wrap
                                 elide: Text.ElideNone
                                 verticalAlignment: Text.AlignTop
-                                font.pixelSize: 13
+                                font.pixelSize: Tokens.textSmall
                                 font.strikeout: card.done
                             }
 
@@ -437,7 +438,7 @@ Item {
                                 selectionColor: Tokens.ink
                                 selectedTextColor: Tokens.black
                                 font.family: Tokens.fontSans
-                                font.pixelSize: 13
+                                font.pixelSize: Tokens.textSmall
 
                                 property bool keeping: true
 
@@ -482,6 +483,7 @@ Item {
                                 onActiveFocusChanged: if (!activeFocus) finish()
                             }
 
+                            // In the card's corner, 2 in from its edge and as much less round.
                             Rectangle {
                                 anchors.right: parent.right
                                 anchors.rightMargin: 2
@@ -489,7 +491,7 @@ Item {
                                 anchors.topMargin: 2
                                 width: tools.width + 8
                                 height: tools.height
-                                radius: 8
+                                radius: Tokens.radiusRow - 2
                                 color: card.color
                                 visible: (hover.hovered || card.activeFocus || card.armed) && root.dragId === "" && !card.editing
 
@@ -588,7 +590,7 @@ Item {
         y: root.dragAt.y - height / 2
         width: Math.min(260, columnsRow.width / 3)
         height: 30
-        radius: 10
+        radius: Tokens.radiusRow
         color: Tokens.raised
         border.width: 1
         border.color: Tokens.muted
@@ -599,7 +601,7 @@ Item {
             anchors.leftMargin: 14
             anchors.rightMargin: 14
             text: root.dragText
-            font.pixelSize: 13
+            font.pixelSize: Tokens.textSmall
         }
     }
 }

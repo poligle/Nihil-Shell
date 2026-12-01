@@ -38,7 +38,7 @@ Item {
         width: root.width - root.indent
         text: root.text
         color: root.wrong ? Tokens.ink : root.color
-        font.pixelSize: 13
+        font.pixelSize: Tokens.textSmall
         elide: wrapMode === Text.NoWrap ? Text.ElideRight : Text.ElideNone
     }
 }

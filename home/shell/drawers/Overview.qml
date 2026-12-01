@@ -173,7 +173,7 @@ Item {
                 ClippingRectangle {
                     id: screen
                     anchors.fill: parent
-                    radius: 14
+                    radius: Tokens.radiusCard
                     color: Tokens.black
                     layer.enabled: true
                     layer.effect: MultiEffect {
@@ -235,7 +235,7 @@ Item {
                 // Under the pointer, a line of muted: the chosen one is still the one Enter goes to.
                 Rectangle {
                     anchors.fill: parent
-                    radius: 14
+                    radius: Tokens.radiusCard
                     color: "transparent"
                     border.width: card.chosen ? 2 : 1
                     border.color: card.chosen ? Tokens.ink : pointer.containsMouse ? Tokens.muted : Tokens.line

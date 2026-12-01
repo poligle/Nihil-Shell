@@ -43,7 +43,7 @@ Flickable {
                         id: thumb
                         width: 208
                         height: 132
-                        radius: 12
+                        radius: Tokens.radiusCard
                         color: Tokens.surface
                         border.width: card.chosen ? 2 : 1
                         border.color: card.chosen ? Tokens.ink : (cardArea.containsMouse ? Tokens.muted : Tokens.line)

@@ -163,7 +163,7 @@ Flickable {
 
                 Surface {
                     anchors.fill: parent
-                    radius: 10
+                    radius: Tokens.radiusRow
                     color: area.hovered ? Tokens.raised : "transparent"
                 }
 
@@ -172,7 +172,7 @@ Flickable {
                 }
 
                 Txt {
-                    x: 16
+                    x: Tokens.rowPadding
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - x - seen.width - forget.width - (air.visible ? air.width + 8 : 0) - 48
                     text: device.modelData.name
@@ -195,11 +195,11 @@ Flickable {
                     id: seen
                     readonly property real expires: device.modelData.expires ?? 0
                     anchors.right: forget.left
-                    anchors.rightMargin: 16
+                    anchors.rightMargin: Tokens.rowPadding
                     anchors.verticalCenter: parent.verticalCenter
                     text: expires > 0 && expires - Date.now() / 1000 < 30 * 86400 ? Lang.deckForgetsOn.arg(Dates.day(expires))
                                                                                   : Dates.moment(device.modelData.seen ?? 0)
-                    font.pixelSize: 12
+                    font.pixelSize: Tokens.textCaption
                 }
 
                 KeyButton {

@@ -137,7 +137,7 @@ Item {
                     wrapMode: Text.WordWrap
                     elide: Text.ElideNone
                     text: Lang.introHello
-                    font.pixelSize: 28
+                    font.pixelSize: Tokens.textDisplay
                 }
 
                 Txt {
@@ -147,7 +147,7 @@ Item {
                     elide: Text.ElideNone
                     text: Lang.introLocal
                     color: Tokens.dim
-                    font.pixelSize: 15
+                    font.pixelSize: Tokens.textLarge
                     lineHeight: 1.3
                 }
             }
@@ -164,7 +164,7 @@ Item {
                 Txt {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Lang.introCall
-                    font.pixelSize: 20
+                    font.pixelSize: Tokens.textHeading
                 }
 
                 Column {
@@ -183,7 +183,7 @@ Item {
                     elide: Text.ElideNone
                     text: Case.count(Nilo.settings.keepAlive ?? 5, Lang.introSleepOne, Lang.introSleep)
                     color: Tokens.muted
-                    font.pixelSize: 13
+                    font.pixelSize: Tokens.textSmall
                     lineHeight: 1.3
                 }
             }
@@ -200,7 +200,7 @@ Item {
                 Txt {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Lang.introModel
-                    font.pixelSize: 20
+                    font.pixelSize: Tokens.textHeading
                 }
 
                 Item { width: 1; height: 8 }
@@ -237,7 +237,7 @@ Item {
                     Txt {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: Lang.introAccess
-                        font.pixelSize: 20
+                        font.pixelSize: Tokens.textHeading
                     }
                 }
 
@@ -269,7 +269,7 @@ Item {
                 DotText {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Lang.introDone
-                    font.pixelSize: 34
+                    font.pixelSize: Tokens.dotTitle
                 }
             }
         }

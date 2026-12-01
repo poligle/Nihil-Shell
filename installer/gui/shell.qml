@@ -820,7 +820,7 @@ ShellRoot {
 
                         DotText {
                             text: root.s("insHello")
-                            font.pixelSize: 34
+                            font.pixelSize: Tokens.dotTitle
                         }
 
                         Column {
@@ -897,7 +897,7 @@ ShellRoot {
 
                         DotText {
                             text: root.s("insNetwork")
-                            font.pixelSize: 34
+                            font.pixelSize: Tokens.dotTitle
                         }
 
                         Txt {
@@ -1001,7 +1001,7 @@ ShellRoot {
 
                         DotText {
                             text: root.s("insTime")
-                            font.pixelSize: 34
+                            font.pixelSize: Tokens.dotTitle
                         }
 
                         Field {
@@ -1043,7 +1043,7 @@ ShellRoot {
 
                         DotText {
                             text: root.s("insYou")
-                            font.pixelSize: 34
+                            font.pixelSize: Tokens.dotTitle
                         }
 
                         Entry {
@@ -1101,7 +1101,7 @@ ShellRoot {
 
                         DotText {
                             text: root.s("insWhere")
-                            font.pixelSize: 34
+                            font.pixelSize: Tokens.dotTitle
                         }
 
                         Txt {
@@ -1325,7 +1325,7 @@ ShellRoot {
 
                         DotText {
                             text: root.s("insEncryption")
-                            font.pixelSize: 34
+                            font.pixelSize: Tokens.dotTitle
                         }
 
                         Column {
@@ -1371,7 +1371,7 @@ ShellRoot {
 
                         DotText {
                             text: root.s("insReady")
-                            font.pixelSize: 34
+                            font.pixelSize: Tokens.dotTitle
                         }
 
                         Column {
@@ -1455,7 +1455,7 @@ ShellRoot {
 
                         DotText {
                             text: root.failure !== "" ? root.s("insStoppedTitle") : root.s("insInstalling")
-                            font.pixelSize: 34
+                            font.pixelSize: Tokens.dotTitle
                         }
 
                         Repeater {
@@ -1504,7 +1504,7 @@ ShellRoot {
 
                         DotText {
                             text: root.s("insInstalled")
-                            font.pixelSize: 34
+                            font.pixelSize: Tokens.dotTitle
                         }
 
                         Txt {
@@ -1525,7 +1525,7 @@ ShellRoot {
                 visible: root.pageName === "welcome"
                 text: Tokens.motto
                 font.italic: true
-                font.pixelSize: 12
+                font.pixelSize: Tokens.textCaption
             }
 
             Row {
@@ -1589,8 +1589,8 @@ ShellRoot {
             running: root.installing
             loops: Animation.Infinite
 
-            NumberAnimation { target: glow; property: "value"; to: 0.4; duration: 700; easing.type: Easing.InOutSine }
-            NumberAnimation { target: glow; property: "value"; to: 1; duration: 700; easing.type: Easing.InOutSine }
+            NumberAnimation { target: glow; property: "value"; to: 0.4; duration: Tokens.animPulse; easing.type: Easing.InOutSine }
+            NumberAnimation { target: glow; property: "value"; to: 1; duration: Tokens.animPulse; easing.type: Easing.InOutSine }
         }
     }
 }

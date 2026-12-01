@@ -197,7 +197,7 @@ Item {
 
         DotText {
             text: "Nilo"
-            font.pixelSize: 20
+            font.pixelSize: Tokens.dotSmall
         }
 
         Row {
@@ -308,7 +308,7 @@ Item {
             Txt {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: Lang.niloOff
-                font.pixelSize: 20
+                font.pixelSize: Tokens.textHeading
             }
 
             Txt {
@@ -316,7 +316,7 @@ Item {
                 text: Lang.niloOffHow
                 color: Tokens.muted
                 font.family: Tokens.fontMono
-                font.pixelSize: 12
+                font.pixelSize: Tokens.textCaption
             }
 
             KeyButton {
@@ -338,7 +338,7 @@ Item {
             Txt {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: Lang.niloFailed
-                font.pixelSize: 20
+                font.pixelSize: Tokens.textHeading
             }
 
             Txt {
@@ -346,7 +346,7 @@ Item {
                 text: Lang.niloFailedHow.arg(Nilo.exitCode)
                 color: Tokens.muted
                 font.family: Tokens.fontMono
-                font.pixelSize: 12
+                font.pixelSize: Tokens.textCaption
             }
 
             KeyButton {
