@@ -40,8 +40,10 @@ Singleton {
     property bool glass: false
 
     property var widgets: Config.widgetDefaults
-    // Where each widget was put on the desktop, by name: [x, y] from the desktop's top left,
-    // inside the frame. One with none goes where there's room.
+    // Where each widget was put on the desktop, by name, inside the frame: [x, y, "left" or
+    // "right", "top" or "bottom"], how far it is from the edges it's nearest to, so it keeps to
+    // them on a screen of another size; or, put there before, [x, y] from the top left. One with
+    // none goes where there's room.
     property var widgetPlaces: ({})
     // How big each is, by name: how many times its own size, or its width and height for one made
     // to any shape. One not there is as it comes.
@@ -269,10 +271,16 @@ Singleton {
         root.setWidgetOptions(name, { [key]: value });
     }
 
-    // places: { name: [x, y] }, over what's kept.
+    // places: { name: place }, over what's kept.
     function placeWidgets(places: var): void {
         root.widgetPlaces = Object.assign({}, root.widgetPlaces, places);
         root.saveWidgets();
+    }
+
+    // The same places said another way, as the desktop works them out from those put there before
+    // they kept to edges: nothing moves, so they're written with whatever is kept next.
+    function restatePlaces(places: var): void {
+        root.widgetPlaces = Object.assign({}, root.widgetPlaces, places);
     }
 
     // How many times its size, or [width, height]; as it comes, it isn't kept.
