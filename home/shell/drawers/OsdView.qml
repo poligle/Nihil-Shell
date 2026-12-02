@@ -33,7 +33,7 @@ Item {
         DotText {
             anchors.horizontalCenter: parent.horizontalCenter
             text: Osd.muted ? "--" : String(Math.round(Osd.value * 100))
-            font.pixelSize: 20
+            font.pixelSize: Tokens.dotSmall
             color: Osd.muted ? Tokens.muted : Tokens.ink
         }
     }

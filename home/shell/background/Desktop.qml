@@ -27,20 +27,24 @@ Scope {
     readonly property int deskLeft: root.inset + root.gap
     readonly property int deskTop: Tokens.frameThickness + root.gap
     readonly property int deskEdge: Tokens.frameThickness + root.gap
-    readonly property int spacing: 14
-    // A widget lands on a grid, so those side by side line up.
+    // Two steps of the grid from one widget to the next.
+    readonly property int spacing: 16
+    // A widget lands on a grid, so those side by side line up: counted from the edge of the desk
+    // it's nearest to, so the last one is as far from its edge as the first is from the other.
     readonly property int cell: 8
     // How small and how big one can be made, against its own size.
     readonly property real smallest: 0.75
     readonly property real largest: 2.5
+    // Most cards' width as they come, and the columns' those turned on with no place go down.
+    readonly property int column: 320
     // A new photo's size, as it comes.
     readonly property int photoWidth: 320
     readonly property int photoHeight: 248
 
     // The note being written, by name, in its sheet over the windows; "" while none is.
     property string writing: ""
-    readonly property var noteVoices: ({ ink: String(Tokens.ink), dim: String(Tokens.dim), code: "#E6E6E6", surface: String(Tokens.surface),
-                                         mono: Tokens.fontMono, icons: Tokens.fontIcons, breaks: true, tasks: true, size: 13, line: 1.25 })
+    readonly property var noteVoices: ({ ink: String(Tokens.ink), dim: String(Tokens.dim), code: String(Tokens.code), surface: String(Tokens.surface),
+                                         mono: Tokens.fontMono, icons: Tokens.fontIcons, breaks: true, tasks: true, size: Tokens.textSmall, line: 1.25 })
 
     function write(name: string): void {
         if (Machine.arranging || root.target === null)
@@ -71,7 +75,7 @@ Scope {
             Machine.notify(Lang.widgetNoRoom, "");
             return;
         }
-        root.write(Machine.addWidget("note", [at.x, at.y], [Math.round(card.width), Math.round(card.height)]));
+        root.write(Machine.addWidget("note", root.kept(at.x, at.y, card.width, card.height), [Math.round(card.width), Math.round(card.height)]));
     }
 
     // A task's mark ticks it; any other link, of the web only, opens.
@@ -87,6 +91,12 @@ Scope {
         function onArrangingChanged(): void {
             if (Machine.arranging)
                 root.written();
+        }
+        function onWidgetsReadChanged(): void {
+            settling.restart();
+        }
+        function onWidgetPlacesChanged(): void {
+            settling.restart();
         }
     }
 
@@ -108,16 +118,17 @@ Scope {
         return out;
     }
 
-    // Those that were never put anywhere, one under the other, in the order they're written.
-    function flow(card: var): real {
-        let y = 0;
-        for (const other of root.cards()) {
-            if (other === card)
-                return y;
-            if (other.visible && other.place === null)
-                y += other.height + root.spacing;
-        }
-        return y;
+    // Where each one shown is, by name: { x, y } in the desk, as Desk.layout works it out from where
+    // they're kept, in the order they were turned on. One whose corner is being dragged keeps its
+    // top left where it was as it grows.
+    readonly property var spots: Desk.layout(root.cards().filter(card => card.visible)
+        .sort((a, b) => Machine.widgets.indexOf(a.widget) - Machine.widgets.indexOf(b.widget))
+        .map(card => ({ name: card.widget, w: card.width, h: card.height, at: card.sizing !== null ? [card.pinned.x, card.pinned.y] : card.place })),
+        { w: desk.width, h: desk.height }, { gap: root.spacing, cell: root.cell, column: root.column })
+
+    // How a w × h box at (x, y) in the desk is kept: by the edges it's nearest to.
+    function kept(x: real, y: real, w: real, h: real): var {
+        return Desk.anchor({ x: x, y: y, w: w, h: h }, { w: desk.width, h: desk.height });
     }
 
     // The others, as boxes in the desk.
@@ -131,17 +142,18 @@ Scope {
         return Desk.room(card.width, card.height, x, y, root.boxes(card), { w: desk.width, h: desk.height }, root.spacing, root.cell);
     }
 
-    // The first one moved keeps the rest where they show: from then on each one has its place.
+    // Let go at (x, y), it takes the nearest place free. The first one moved keeps the rest where
+    // they show: from then on each one has its place.
     function drop(card: var, x: real, y: real): void {
         const places = {};
         for (const other of root.cards()) {
             if (other !== card && other.visible && other.place === null)
-                places[other.widget] = [other.x, other.y];
+                places[other.widget] = root.kept(other.x, other.y, other.width, other.height);
         }
-        Machine.placeWidgets(places);
         const at = root.room(card, x, y);
         if (at !== null)
-            Machine.placeWidgets({ [card.widget]: [at.x, at.y] });
+            places[card.widget] = root.kept(at.x, at.y, card.width, card.height);
+        Machine.placeWidgets(places);
     }
 
     // The size a card takes as its corner goes (dx, dy) from where it was at size `from`: its width
@@ -163,24 +175,32 @@ Scope {
         return Machine.arranging && Math.hypot(point.x - (bin.x + bin.width / 2), point.y - (bin.y + bin.height / 2)) <= bin.width / 2;
     }
 
-    // Turned on once the others have places: it goes where there's room, near the top left, and
-    // stays without a place while there's none.
-    function settle(card: var): void {
-        if (!card.visible || card.place !== null || !root.cards().some(other => other.place !== null))
+    // Once what's kept has been read and the desk has its size. One turned on with no place keeps
+    // the one it shows in, where the columns had room for it; one with nowhere but over another
+    // stays without a place. Places put there before they kept to edges are kept to the edges
+    // nearest them now, from where they show, and written so with whatever is kept next.
+    function settle(): void {
+        if (!Machine.widgetsRead || desk.width <= 0 || desk.height <= 0)
             return;
-        const at = root.room(card, 0, 0);
-        if (at !== null)
-            Machine.placeWidgets({ [card.widget]: [at.x, at.y] });
+        const placed = {}, restated = {};
+        for (const card of root.cards()) {
+            const spot = root.spots[card.widget];
+            if (card.place !== null && card.place.length === 2)
+                restated[card.widget] = root.kept(card.place[0], card.place[1], card.width, card.height);
+            else if (card.place === null && card.visible && spot !== undefined && spot.over !== true)
+                placed[card.widget] = root.kept(spot.x, spot.y, card.width, card.height);
+        }
+        if (Object.keys(restated).length > 0)
+            Machine.restatePlaces(restated);
+        if (Object.keys(placed).length > 0)
+            Machine.placeWidgets(placed);
     }
 
-    // Once what's shown has settled: a few turned on at once, or read from the file, one by one.
+    // Once what's shown has settled: a few turned on at once, or read from the file, all at once.
     Timer {
         id: settling
         interval: 0
-        onTriggered: {
-            for (const card of root.cards())
-                root.settle(card);
-        }
+        onTriggered: root.settle()
     }
 
     // A reading as a row of dots: its name, how full, and the figure.
@@ -192,14 +212,14 @@ Scope {
         property string reading: ""
         property bool alert: false
         // Its name's size, bigger in a card made small; its figure's, and their columns, with it.
-        property real fine: 11
-        readonly property real figure: Math.max(12, gauge.fine)
+        property real fine: Tokens.textLabel
+        readonly property real figure: Math.max(Tokens.textCaption, gauge.fine)
 
         Layout.fillWidth: true
         spacing: 10
 
         Label {
-            Layout.preferredWidth: Math.ceil(36 * gauge.fine / 11)
+            Layout.preferredWidth: Math.ceil(36 * gauge.fine / Tokens.textLabel)
             text: gauge.name
             font.pixelSize: gauge.fine
         }
@@ -215,7 +235,7 @@ Scope {
         }
 
         Txt {
-            Layout.preferredWidth: Math.ceil(40 * gauge.figure / 12)
+            Layout.preferredWidth: Math.ceil(40 * gauge.figure / Tokens.textCaption)
             horizontalAlignment: Text.AlignRight
             text: gauge.reading
             color: Tokens.dim
@@ -245,7 +265,7 @@ Scope {
         readonly property real size: card.free ? 1 : card.times
         // Its smallest text, as it's drawn before the card's own scale: 11 pixels on the screen at
         // the least, however small the card is made.
-        readonly property real fine: 11 / Math.min(1, card.size)
+        readonly property real fine: Tokens.textLabel / Math.min(1, card.size)
         // While it's dragged: where the pointer took it, in the desk and on the card, and how far it
         // has gone since. Over the cross it shrinks towards the pointer.
         property point grab: Qt.point(0, 0)
@@ -255,8 +275,9 @@ Scope {
         readonly property bool binned: card.dragging && root.onBin(Qt.point(card.grab.x + card.moved.x, card.grab.y + card.moved.y))
         // Over the cross, a photo or a note goes for good, with its picture or its text.
         readonly property bool doomed: card.binned && Machine.several(card.widget)
-        // While its corner is dragged: the size it's taking.
+        // While its corner is dragged: the size it's taking, and where its top left stays.
         property var sizing: null
+        property point pinned: Qt.point(0, 0)
 
         function take(area: Item, mx: real, my: real): void {
             card.grab = area.mapToItem(desk, mx, my);
@@ -284,25 +305,29 @@ Scope {
                 root.drop(card, x, y);
         }
 
+        // Kept by its edges again at its new size, from where it is.
         function sized(): void {
             if (card.sizing === null)
                 return;
+            const x = card.x, y = card.y;
             Machine.sizeWidget(card.widget, card.sizing);
             card.sizing = null;
-            root.drop(card, card.x, card.y);
+            root.drop(card, x, y);
         }
 
         visible: root.enabled(card.widget)
         onVisibleChanged: settling.restart()
         width: card.shaped ? card.shape[0] : card.base * card.times
-        implicitHeight: card.shaped ? card.shape[1] : card.tall * card.times
+        // Up to the grid, what's left over under what's in it.
+        implicitHeight: card.shaped ? card.shape[1] : Math.ceil(card.tall * card.times / root.cell) * root.cell
         height: implicitHeight
-        // Within the desk; while dragged, where the pointer takes it, the cross included.
-        readonly property real leftAt: (card.place !== null ? card.place[0] : 0) + card.moved.x
-        readonly property real topAt: (card.place !== null ? card.place[1] : root.flow(card)) + card.moved.y
         // Where it rests, while it's dragged too.
-        readonly property real restX: Math.max(0, Math.min(desk.width - card.width, card.place !== null ? card.place[0] : 0))
-        readonly property real restY: Math.max(0, Math.min(desk.height - card.height, card.place !== null ? card.place[1] : root.flow(card)))
+        readonly property var spot: root.spots[card.widget] ?? null
+        readonly property real restX: card.spot !== null ? card.spot.x : 0
+        readonly property real restY: card.spot !== null ? card.spot.y : 0
+        // While dragged, where the pointer takes it, the cross included.
+        readonly property real leftAt: card.restX + card.moved.x
+        readonly property real topAt: card.restY + card.moved.y
         x: card.dragging ? card.leftAt : card.restX
         y: card.dragging ? card.topAt : card.restY
         z: card.dragging ? 1 : 0
@@ -394,6 +419,7 @@ Scope {
             onPressed: mouse => {
                 corner.from = corner.mapToItem(desk, mouse.x, mouse.y);
                 corner.start = card.free ? { w: card.width, h: card.height } : card.size;
+                card.pinned = Qt.point(card.x, card.y);
                 card.sizing = card.free ? [card.width, card.height] : card.size;
             }
             onPositionChanged: mouse => {
@@ -461,6 +487,9 @@ Scope {
 
             property Item glassBackdrop: Machine.glass ? backdrop.item : null
 
+            onWidthChanged: settling.restart()
+            onHeightChanged: settling.restart()
+
             // Esc puts back what was there when arranging began; Enter, or a click away from them,
             // keeps what's there now.
             Keys.onEscapePressed: Machine.stopArranging(false)
@@ -480,7 +509,8 @@ Scope {
                 anchors.fill: parent
                 z: -2
                 visible: Machine.arranging
-                color: Qt.rgba(0, 0, 0, 0.55)
+                color: Tokens.black
+                opacity: Tokens.scrim
                 radius: Tokens.drawerRadius
 
                 MouseArea {
@@ -504,7 +534,8 @@ Scope {
                 onDropped: drop => {
                     if (deskDrop.spot === null)
                         return;
-                    Machine.setPhoto(decodeURIComponent(drop.urls[0].toString().slice(7)), false, "", [deskDrop.spot.x, deskDrop.spot.y]);
+                    Machine.setPhoto(decodeURIComponent(drop.urls[0].toString().slice(7)), false, "",
+                                     root.kept(deskDrop.spot.x, deskDrop.spot.y, root.photoWidth, root.photoHeight));
                     drop.accept();
                 }
             }
@@ -536,7 +567,7 @@ Scope {
                     horizontalAlignment: Text.AlignHCenter
                     text: Case.sentence(clock.date.toLocaleString(Qt.locale(Lang.locale), Lang.dateLong))
                     color: Tokens.dim
-                    font.pixelSize: 15
+                    font.pixelSize: Tokens.textLarge
                 }
             }
 
@@ -571,11 +602,11 @@ Scope {
                 readonly property int first: Qt.locale(Lang.locale).firstDayOfWeek
                 readonly property var days: Calendar.month(calendarCard.year, calendarCard.month, calendarCard.first)
                 readonly property var busy: Calendar.busy(calendarCard.year, calendarCard.month)
-                // As it comes, three of what comes next; made taller, as many as fit.
+                // Rows for what comes next: three as it comes, and as many as fit made taller. When
+                // the calendars couldn't be read, the last one says so.
                 readonly property real listTop: 20 + monthGrid.y + monthGrid.height + 12
-                readonly property int rows: calendarCard.shaped
-                    ? Math.max(1, Math.floor((calendarCard.height - 20 - calendarCard.listTop + 6) / 22) - (Calendar.failed ? 1 : 0)) : 3
-                readonly property var next: Calendar.upcoming(calendarCard.now.getTime() / 1000, calendarCard.rows)
+                readonly property int rows: calendarCard.shaped ? Math.max(1, Math.floor((calendarCard.height - 20 - calendarCard.listTop + 6) / 22)) : 3
+                readonly property var next: Calendar.upcoming(calendarCard.now.getTime() / 1000, Math.max(1, calendarCard.rows - (Calendar.failed ? 1 : 0)))
                 readonly property real cell: ((calendarCard.free ? calendarCard.width : calendarCard.base) - 44) / 7
 
                 Label {
@@ -603,7 +634,7 @@ Scope {
                                 anchors.centerIn: parent
                                 text: Case.sentence(Qt.locale(Lang.locale).dayName((calendarCard.first + weekday.index) % 7, Locale.NarrowFormat))
                                 color: Tokens.muted
-                                font.pixelSize: 11
+                                font.pixelSize: Tokens.textCaption
                             }
                         }
                     }
@@ -620,9 +651,11 @@ Scope {
 
                             width: calendarCard.cell
                             height: 30
-                            // A sixth week of nothing but the next month's days isn't drawn.
-                            visible: date.index < 35 || calendarCard.days[35].inMonth
+                            // A sixth week of nothing but the next month's days isn't drawn, and
+                            // keeps its room.
+                            opacity: date.index < 35 || calendarCard.days[35].inMonth ? 1 : 0
 
+                            // The day and its circle a little up, for the dot under them.
                             Rectangle {
                                 anchors.centerIn: parent
                                 anchors.verticalCenterOffset: -2
@@ -638,7 +671,7 @@ Scope {
                                 anchors.verticalCenterOffset: -2
                                 text: date.day.d
                                 color: date.isToday ? Tokens.black : date.day.inMonth ? Tokens.ink : Tokens.muted
-                                font.pixelSize: 12
+                                font.pixelSize: Tokens.textCaption
                             }
 
                             Rectangle {
@@ -655,56 +688,75 @@ Scope {
                     }
                 }
 
-                // What comes next, or where the calendars go; below, what room is left.
-                ColumnLayout {
+                // What comes next, a row each, or where the calendars go; below, what room is left.
+                // Each row keeps its room with nothing in it, so the card is as tall with nothing
+                // coming as with three.
+                Item {
+                    id: agenda
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.topMargin: 6
-                    spacing: 6
+                    implicitHeight: slots.implicitHeight
 
-                    Repeater {
-                        model: calendarCard.next
+                    ColumnLayout {
+                        id: slots
+                        width: agenda.width
+                        spacing: 6
 
-                        RowLayout {
-                            id: coming
+                        Repeater {
+                            id: comings
+                            model: calendarCard.rows
 
-                            required property var modelData
+                            RowLayout {
+                                id: coming
 
-                            Layout.fillWidth: true
-                            spacing: 12
+                                required property int index
+                                readonly property var event: calendarCard.next[coming.index] ?? null
 
-                            Txt {
-                                Layout.preferredWidth: 96
-                                text: Calendar.when(coming.modelData, calendarCard.now.getTime() / 1000)
-                                color: Tokens.dim
-                                font.pixelSize: 12
-                            }
-
-                            Txt {
                                 Layout.fillWidth: true
-                                text: Calendar.title(coming.modelData)
-                                font.pixelSize: 12
+                                spacing: 12
+                                opacity: coming.event !== null ? 1 : 0
+
+                                Txt {
+                                    Layout.preferredWidth: 96
+                                    text: coming.event !== null ? Calendar.when(coming.event, calendarCard.now.getTime() / 1000) : ""
+                                    color: Tokens.dim
+                                    font.pixelSize: Tokens.textCaption
+                                }
+
+                                Txt {
+                                    Layout.fillWidth: true
+                                    text: coming.event !== null ? Calendar.title(coming.event) : ""
+                                    font.pixelSize: Tokens.textCaption
+                                }
                             }
                         }
                     }
 
-                    Txt {
-                        Layout.fillWidth: true
-                        visible: calendarCard.next.length === 0
-                        text: Calendar.any ? Lang.calNothing : Lang.widgetCalendarNone
-                        color: Tokens.muted
-                        font.pixelSize: 12
-                        wrapMode: Text.WordWrap
-                    }
+                    // In the rows after what's shown.
+                    ColumnLayout {
+                        id: said
 
-                    Alert {
-                        Layout.fillWidth: true
-                        visible: Calendar.failed
-                        text: Lang.cfgCalendarUnread
-                    }
+                        readonly property Item after: comings.count > calendarCard.next.length ? comings.itemAt(calendarCard.next.length) : null
 
-                    Item {
-                        Layout.fillHeight: true
+                        width: agenda.width
+                        y: said.after !== null ? said.after.y : 0
+                        spacing: 6
+
+                        Txt {
+                            Layout.fillWidth: true
+                            visible: calendarCard.next.length === 0
+                            text: Calendar.any ? Lang.calNothing : Lang.widgetCalendarNone
+                            color: Tokens.muted
+                            font.pixelSize: Tokens.textCaption
+                            wrapMode: Text.WordWrap
+                        }
+
+                        Alert {
+                            Layout.fillWidth: true
+                            visible: Calendar.failed
+                            text: Lang.cfgCalendarUnread
+                        }
                     }
                 }
             }
@@ -757,7 +809,7 @@ Scope {
                         Layout.preferredHeight: 64
                         source: Media.art
                         pitch: 4
-                        radius: 12
+                        radius: Tokens.radiusCard
                     }
 
                     ColumnLayout {
@@ -774,14 +826,14 @@ Scope {
                             Layout.fillWidth: true
                             text: Media.title
                             font.weight: Font.Medium
-                            font.pixelSize: Math.max(14, mediaCard.fine)
+                            font.pixelSize: Math.max(Tokens.textBody, mediaCard.fine)
                         }
 
                         Txt {
                             Layout.fillWidth: true
                             text: Media.artist
                             color: Tokens.dim
-                            font.pixelSize: Math.max(12, mediaCard.fine)
+                            font.pixelSize: Math.max(Tokens.textCaption, mediaCard.fine)
                             visible: text !== ""
                         }
                     }
@@ -829,8 +881,10 @@ Scope {
                         : Case.sentence(at.toLocaleString(Qt.locale(Lang.locale), "ddd HH:mm"));
                 }
 
+                // As tall whichever shows at its right, so the rows under it stay where they are.
                 RowLayout {
                     Layout.fillWidth: true
+                    Layout.preferredHeight: Math.max(weatherPlace.implicitHeight, weatherSky.implicitHeight, weatherFailed.implicitHeight)
                     spacing: 12
 
                     Label {
@@ -842,6 +896,7 @@ Scope {
                     }
 
                     Txt {
+                        id: weatherSky
                         Layout.fillWidth: true
                         Layout.preferredWidth: 0
                         visible: !weatherCard.failed
@@ -849,7 +904,7 @@ Scope {
                         text: !Weather.placed ? Lang.widgetWeatherNoPlace
                             : weatherCard.forecast !== null ? Weather.skyName(weatherCard.forecast.now.code) : ""
                         color: Tokens.dim
-                        font.pixelSize: Math.max(12, weatherCard.fine)
+                        font.pixelSize: Math.max(Tokens.textCaption, weatherCard.fine)
                     }
 
                     // At the right, by the edge; the hour of what's shown is never cut short.
@@ -893,14 +948,14 @@ Scope {
                         Txt {
                             Layout.alignment: Qt.AlignRight
                             text: Weather.degrees(weatherCard.today.max)
-                            font.pixelSize: Math.max(14, weatherCard.fine)
+                            font.pixelSize: Math.max(Tokens.textBody, weatherCard.fine)
                         }
 
                         Txt {
                             Layout.alignment: Qt.AlignRight
                             text: Weather.degrees(weatherCard.today.min)
                             color: Tokens.dim
-                            font.pixelSize: Math.max(14, weatherCard.fine)
+                            font.pixelSize: Math.max(Tokens.textBody, weatherCard.fine)
                         }
                     }
                 }
@@ -942,13 +997,13 @@ Scope {
 
                                 Txt {
                                     text: Weather.degrees(ahead.modelData.max)
-                                    font.pixelSize: Math.max(12, weatherCard.fine)
+                                    font.pixelSize: Math.max(Tokens.textCaption, weatherCard.fine)
                                 }
 
                                 Txt {
                                     text: Weather.degrees(ahead.modelData.min)
                                     color: Tokens.dim
-                                    font.pixelSize: Math.max(12, weatherCard.fine)
+                                    font.pixelSize: Math.max(Tokens.textCaption, weatherCard.fine)
                                 }
                             }
                         }
@@ -977,7 +1032,7 @@ Scope {
                         Layout.preferredHeight: 208
                         source: Machine.photoUrl(photoCard.modelData)
                         pitch: 4
-                        radius: 12
+                        radius: Tokens.radiusCard
 
                         Txt {
                             anchors.centerIn: parent
@@ -985,7 +1040,7 @@ Scope {
                             visible: photo.status === Image.Null || photo.status === Image.Error
                             text: Lang.widgetPhotoHow
                             color: Tokens.dim
-                            font.pixelSize: 13
+                            font.pixelSize: Tokens.textSmall
                             horizontalAlignment: Text.AlignHCenter
                             wrapMode: Text.WordWrap
                             elide: Text.ElideNone
@@ -1039,14 +1094,14 @@ Scope {
                         }
 
                         CircleButton {
-                            size: 26
+                            size: 28
                             glyph: Icons.plus
                             label: Lang.noteAnother
                             onClicked: root.noteBeside(noteCard)
                         }
 
                         CircleButton {
-                            size: 26
+                            size: 28
                             glyph: Icons.pencil
                             label: Lang.noteWrite
                             onClicked: root.write(noteCard.modelData)
@@ -1119,6 +1174,10 @@ Scope {
                             contentY: notePage.scrolled
                             interactive: false
                             clip: true
+                            layer.enabled: notePage.more
+                            layer.effect: Fade {
+                                atBottom: Math.min(40, notePage.shown)
+                            }
 
                             Text {
                                 id: noteText
@@ -1157,18 +1216,6 @@ Scope {
                             text: Lang.notePlaceholder
                             color: Tokens.muted
                             font.pixelSize: root.noteVoices.size
-                        }
-
-                        Rectangle {
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            y: notePage.shown - height
-                            height: Math.min(40, notePage.shown)
-                            visible: notePage.more
-                            gradient: Gradient {
-                                GradientStop { position: 0; color: "transparent" }
-                                GradientStop { position: 1; color: Tokens.black }
-                            }
                         }
 
                         // A notch at a time, a touchpad's small steps adding up to one.
@@ -1226,7 +1273,7 @@ Scope {
                             : Contributions.current && Contributions.total >= 0
                                 ? Lang.widgetGithubTotal.arg(Contributions.total.toLocaleString(Qt.locale(Lang.locale), "f", 0)) : ""
                         color: Tokens.dim
-                        font.pixelSize: Math.max(12, githubCard.fine)
+                        font.pixelSize: Math.max(Tokens.textCaption, githubCard.fine)
                     }
 
                     Item {
@@ -1373,7 +1420,7 @@ Scope {
                     }
 
                     CircleButton {
-                        size: 26
+                        size: 28
                         glyph: Icons.check
                         label: Lang.noteDone
                         onClicked: root.written()
@@ -1403,7 +1450,7 @@ Scope {
                         text: Lang.notePlaceholder
                         color: Tokens.muted
                         font.family: Tokens.fontMono
-                        font.pixelSize: 13
+                        font.pixelSize: Tokens.textSmall
                     }
 
                     TextEdit {
@@ -1415,7 +1462,7 @@ Scope {
                         selectionColor: Tokens.ink
                         selectedTextColor: Tokens.black
                         font.family: Tokens.fontMono
-                        font.pixelSize: 13
+                        font.pixelSize: Tokens.textSmall
                         selectByMouse: true
                         Keys.onEscapePressed: root.written()
                         onTextChanged: {

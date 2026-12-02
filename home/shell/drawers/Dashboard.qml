@@ -33,9 +33,9 @@ Item {
     ColumnLayout {
         id: layout
         anchors.fill: parent
-        anchors.leftMargin: 32
-        anchors.rightMargin: 32
-        anchors.topMargin: 22
+        anchors.leftMargin: Tokens.drawerPadding
+        anchors.rightMargin: Tokens.drawerPadding
+        anchors.topMargin: Tokens.drawerPaddingTop
         anchors.bottomMargin: 24
         spacing: 16
 
@@ -51,7 +51,7 @@ Item {
                 spacing: 4
 
                 Label {
-                    text: "ex nihilo"
+                    text: Tokens.motto
                     font.italic: true
                 }
 
@@ -64,7 +64,7 @@ Item {
                     Layout.fillWidth: true
                     text: Case.sentence(clock.date.toLocaleString(Qt.locale(Lang.locale), Lang.dateLong))
                     color: Tokens.dim
-                    font.pixelSize: 15
+                    font.pixelSize: Tokens.textLarge
                 }
 
                 Item {
@@ -111,7 +111,7 @@ Item {
                         Txt {
                             Layout.fillWidth: true
                             text: Media.title
-                            font.pixelSize: 17
+                            font.pixelSize: Tokens.textLarge
                             font.weight: Font.Medium
                         }
 
@@ -124,7 +124,6 @@ Item {
 
                         MediaKeys {
                             Layout.topMargin: 6
-                            size: 32
                         }
                     }
                 }

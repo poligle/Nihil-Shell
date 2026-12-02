@@ -39,8 +39,7 @@ function emphasis(text) {
         .replace(/(^|[^\w])_([^_\s][^_\n]*?)_(?!\w)/g, "$1<i>$2</i>");
 }
 
-// A size against the text's, s.size (15, Nilo's, without it), in whole pixels and `least` at
-// the least.
+// A size against the text's, s.size (15 without it), in whole pixels and `least` at the least.
 function sized(s, times, least) {
     return Math.max(least, Math.round((s.size || 15) * times));
 }

@@ -65,15 +65,22 @@ Item {
         updatePassword.clear();
     }
 
-    function session(name: string, command: var): void {
-        if (armed === name) {
+    // Leaving the session, and clearing the notifications, take a second click within 3 s.
+    function confirmed(what: string): bool {
+        if (armed === what) {
             armed = "";
-            Drawers.close();
-            Quickshell.execDetached(command);
-        } else {
-            armed = name;
-            disarm.restart();
+            return true;
         }
+        armed = what;
+        disarm.restart();
+        return false;
+    }
+
+    function session(name: string, command: var): void {
+        if (!confirmed(name))
+            return;
+        Drawers.close();
+        Quickshell.execDetached(command);
     }
 
     Timer {
@@ -97,22 +104,21 @@ Item {
 
         spacing: 12
 
+        CircleButton {
+            visible: row.glyphLabel !== ""
+            size: 28
+            bare: true
+            glyphSize: 16
+            glyph: row.glyph
+            label: row.glyphLabel
+            onClicked: row.glyphClicked()
+        }
+
         Ico {
-            Layout.preferredWidth: 22
+            visible: row.glyphLabel === ""
+            Layout.preferredWidth: 28
             glyph: row.glyph
             color: row.muted ? Tokens.muted : Tokens.dim
-
-            MouseArea {
-                anchors.fill: parent
-                anchors.margins: -6
-                enabled: row.glyphLabel !== ""
-                cursorShape: Qt.PointingHandCursor
-                onClicked: row.glyphClicked()
-
-                Accessible.role: Accessible.Button
-                Accessible.name: row.glyphLabel
-                Accessible.onPressAction: row.glyphClicked()
-            }
         }
 
         SegSlider {
@@ -137,9 +143,9 @@ Item {
         anchors.bottom: footer.top
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.topMargin: 22
-        anchors.leftMargin: 26
-        anchors.rightMargin: 22
+        anchors.topMargin: Tokens.drawerPaddingTop
+        anchors.leftMargin: Tokens.drawerPadding
+        anchors.rightMargin: Tokens.drawerPadding
         contentHeight: column.implicitHeight
         bottomMargin: 18
         clip: true
@@ -168,7 +174,7 @@ Item {
             GridLayout {
                 Layout.fillWidth: true
                 columns: 3
-                rowSpacing: 6
+                rowSpacing: Tokens.gridGap
                 columnSpacing: 0
 
                 Tile {
@@ -394,7 +400,15 @@ Item {
 
                     Label { text: Lang.notifications.arg(Notifs.history.length) }
                     Item { Layout.fillWidth: true }
-                    CircleButton { glyph: Icons.broom; label: Lang.clear; size: 28; visible: Notifs.history.length > 0; onClicked: Notifs.clear() }
+                    CircleButton {
+                        readonly property bool armed: root.armed === "notifications"
+                        glyph: Icons.broom
+                        label: armed ? Lang.confirmTo.arg(Lang.clear.toLocaleLowerCase()) : Lang.clear
+                        danger: armed
+                        size: 28
+                        visible: Notifs.history.length > 0
+                        onClicked: if (root.confirmed("notifications")) Notifs.clear()
+                    }
                 }
 
                 Repeater {
@@ -436,7 +450,7 @@ Item {
                             Layout.fillWidth: true
                             text: commit.modelData.subject
                             color: Tokens.dim
-                            font.pixelSize: 12
+                            font.pixelSize: Tokens.textCaption
                         }
                     }
                 }
@@ -452,8 +466,6 @@ Item {
                     text: Machine.statusTitle
                     wrong: Machine.phase === "failed"
                     color: Tokens.ink
-                    font.family: Tokens.fontSans
-                    font.pixelSize: 13
                 }
 
                 Label {
@@ -492,8 +504,8 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.leftMargin: 26
-        anchors.rightMargin: 22
+        anchors.leftMargin: Tokens.drawerPadding
+        anchors.rightMargin: Tokens.drawerPadding
         anchors.bottomMargin: 22
         spacing: 8
 
@@ -509,9 +521,9 @@ Item {
 
             CircleButton { glyph: Icons.lock; label: Lang.actLock; onClicked: { Drawers.close(); Quickshell.execDetached([Config.cmd.lock]); } }
             CircleButton { glyph: Icons.sleep; label: Lang.actSuspend; onClicked: { Drawers.close(); Quickshell.execDetached([Config.cmd.systemctl, "suspend"]); } }
-            CircleButton { glyph: Icons.logout; label: Lang.actLogout; filled: root.armed === "logout"; onClicked: root.session("logout", [Config.cmd.uwsm, "stop"]) }
-            CircleButton { glyph: Icons.restart; label: Lang.actReboot; filled: root.armed === "reboot"; onClicked: root.session("reboot", [Config.cmd.systemctl, "reboot"]) }
-            CircleButton { glyph: Icons.power; label: Lang.actPowerOff; danger: true; filled: root.armed === "power"; onClicked: root.session("power", [Config.cmd.powerOff]) }
+            CircleButton { glyph: Icons.logout; label: Lang.actLogout; danger: root.armed === "logout"; onClicked: root.session("logout", [Config.cmd.uwsm, "stop"]) }
+            CircleButton { glyph: Icons.restart; label: Lang.actReboot; danger: root.armed === "reboot"; onClicked: root.session("reboot", [Config.cmd.systemctl, "reboot"]) }
+            CircleButton { glyph: Icons.power; label: Lang.actPowerOff; danger: root.armed === "power"; onClicked: root.session("power", [Config.cmd.powerOff]) }
 
             Item { Layout.fillWidth: true }
 
@@ -547,9 +559,9 @@ Item {
 
         Label {
             Layout.fillWidth: true
-            text: root.armed !== "" ? Lang.confirmTo.arg(root.armedName.toLowerCase()) : Updates.summary
-            color: root.armed !== "" ? Tokens.ink : Tokens.muted
-            opacity: root.armed !== "" || updateButton.hovered ? 1 : 0
+            text: root.armedName !== "" ? Lang.confirmTo.arg(root.armedName.toLowerCase()) : Updates.summary
+            color: root.armedName !== "" ? Tokens.ink : Tokens.muted
+            opacity: root.armedName !== "" || updateButton.hovered ? 1 : 0
         }
     }
 }

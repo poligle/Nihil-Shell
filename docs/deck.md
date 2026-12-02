@@ -127,9 +127,11 @@ fun bleUuid(pin: String): UUID {
 }
 ```
 
-The advertisement says that UUID and nothing else, no name: a stranger learns only that some
-computer is near. Android 12 and later ask for `BLUETOOTH_SCAN` (with `neverForLocation`) and
-`BLUETOOTH_CONNECT`:
+The advertisement says that UUID and nothing else, no name, from a private address that
+changes every 15 minutes (BlueZ's `Privacy`, in `modules/network.nix`): a phone finds the
+computer by the UUID each time. The UUID doesn't change while the pin doesn't, so whoever
+has seen it once knows the computer again. Android 12 and later ask for `BLUETOOTH_SCAN`
+(with `neverForLocation`) and `BLUETOOTH_CONNECT`:
 
 ```kotlin
 val filter = ScanFilter.Builder().setServiceUuid(ParcelUuid(bleUuid(pin))).build()

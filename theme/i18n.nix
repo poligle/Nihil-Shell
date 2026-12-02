@@ -138,12 +138,13 @@
 
 		nilo = "Nilo";
 		niloAsk = "Pregúntame lo que quieras";
-		niloHint = "[Enter] Preguntar|[Ctrl+N] Nueva conversación|[Esc] Cerrar";
+		niloHint = "[Enter] Preguntar|[Ctrl+N] [Ctrl+N] Nueva conversación|[Esc] Cerrar";
 		niloHintBusy = "[Ctrl+C] Parar|[Esc] Cerrar, te aviso al acabar";
 		niloHintOff = "Borra el [?] para volver|[Esc] Cerrar";
 		niloHintFailed = "[Enter] Reintentar|Borra el [?] para volver|[Esc] Cerrar";
 		niloHintConfirm = "[Enter] [Enter] Confirmar|[Esc] Cancelar";
 		niloHintIntro = "[Enter] Seguir|[↑↓] Elegir|[Espacio] Marcar|[Esc] Cerrar";
+		niloHintIntroBack = "[Enter] Seguir|[↑↓] Elegir|[Espacio] Marcar|[Esc] Volver";
 		niloHintSettings = "[↑↓] Elegir|[Espacio] Marcar|[Esc] Volver";
 		niloHintAuthorize = "[Espacio] o [Enter] Autorizar|[Esc] Cancelar";
 		niloOff = "Nilo está apagado";
@@ -413,7 +414,6 @@
 		cfgTimeZonePlaceholder = "Busca tu ciudad";
 		cfgLook = "Aspecto";
 		cfgApps = "Aplicaciones";
-		cfgWallpaper = "Fondo";
 		wallAntenna = "Antena";
 		wallBlackhole = "Agujero negro";
 		wallGalaxy = "Galaxia";
@@ -521,6 +521,7 @@
 		clipEmpty = "Nada copiado todavía.";
 		clipPictureSize = "%1 × %2";
 		clipForget = "Olvidar";
+		clipHint = "[%1] Siguiente|[Shift + %1] Anterior|[Enter] Pegar|[Supr] Olvidar|[Esc] Volver";
 		cfgClipboard = "Historial del portapapeles";
 		cfgClipboardOff = "No";
 		cfgClipboardWipe = "Olvidar";
@@ -794,6 +795,7 @@
 		insStoppedTitle = "Parado";
 		insTakeUsb = "Quita el USB mientras se reinicia.";
 		insTextInstaller = "Instalador de texto";
+		insTime = "Hora";
 		insTooFull = "%1: está demasiado llena para dar %2 y quedarse con 10 GB libres.";
 		insTryAgain = "Probar otra vez";
 		insUnknownZone = "Zona horaria desconocida: %1.";
@@ -994,12 +996,13 @@
 
 		nilo = "Nilo";
 		niloAsk = "Ask me anything";
-		niloHint = "[Enter] Ask|[Ctrl+N] New conversation|[Esc] Close";
+		niloHint = "[Enter] Ask|[Ctrl+N] [Ctrl+N] New conversation|[Esc] Close";
 		niloHintBusy = "[Ctrl+C] Stop|[Esc] Close, I'll tell you when I'm done";
 		niloHintOff = "Delete the [?] to go back|[Esc] Close";
 		niloHintFailed = "[Enter] Retry|Delete the [?] to go back|[Esc] Close";
 		niloHintConfirm = "[Enter] [Enter] Confirm|[Esc] Cancel";
 		niloHintIntro = "[Enter] Next|[↑↓] Choose|[Space] Toggle|[Esc] Close";
+		niloHintIntroBack = "[Enter] Next|[↑↓] Choose|[Space] Toggle|[Esc] Back";
 		niloHintSettings = "[↑↓] Choose|[Space] Toggle|[Esc] Back";
 		niloHintAuthorize = "[Space] or [Enter] Authorise|[Esc] Cancel";
 		niloOff = "Nilo is off";
@@ -1269,7 +1272,6 @@
 		cfgTimeZonePlaceholder = "Look for your city";
 		cfgLook = "Appearance";
 		cfgApps = "Apps";
-		cfgWallpaper = "Wallpaper";
 		wallAntenna = "Antenna";
 		wallBlackhole = "Black hole";
 		wallGalaxy = "Galaxy";
@@ -1377,6 +1379,7 @@
 		clipEmpty = "Nothing copied yet.";
 		clipPictureSize = "%1 × %2";
 		clipForget = "Forget";
+		clipHint = "[%1] Next|[Shift + %1] Previous|[Enter] Paste|[Del] Forget|[Esc] Back";
 		cfgClipboard = "Clipboard history";
 		cfgClipboardOff = "Off";
 		cfgClipboardWipe = "Forget";
@@ -1650,6 +1653,7 @@
 		insStoppedTitle = "Stopped";
 		insTakeUsb = "Take the USB stick out as it restarts.";
 		insTextInstaller = "Text installer";
+		insTime = "Time";
 		insTooFull = "%1: too full to give %2 and keep 10 GB free.";
 		insTryAgain = "Try again";
 		insUnknownZone = "Unknown time zone: %1.";

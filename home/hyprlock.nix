@@ -73,7 +73,7 @@ let
 		fail_color = rgb t.palette.signal;
 		placeholder_text = "<span font_family='${t.fonts.mono}' font_size='${markup scale 13}' foreground='${inMarkup t.palette.muted}'>${s.password}</span>";
 		fail_text = "<span font_family='${t.fonts.sans}' font_weight='bold' font_size='${markup scale 14.5}' foreground='${inMarkup t.palette.signal}'>•</span>"
-			+ "<span font_family='${t.fonts.mono}' font_size='${markup scale 13}' foreground='${inMarkup t.palette.ink}'> ${s.authFailed}</span>";
+			+ "<span font_family='${t.fonts.sans}' font_size='${markup scale 13}' foreground='${inMarkup t.palette.ink}'> ${s.authFailed}</span>";
 		halign = "center";
 		valign = "center";
 	};
@@ -269,8 +269,8 @@ let
 		{
 			inherit (screen) monitor;
 			text = "$FPRINTPROMPT";
-			font_family = t.fonts.mono;
-			font_size = points screen.scale 12;
+			font_family = t.fonts.sans;
+			font_size = points screen.scale 13;
 			color = rgb t.palette.muted;
 			position = at screen.scale 0 (-110);
 			halign = "center";
@@ -281,7 +281,7 @@ let
 			text = "<i>${t.motto}</i>";
 			font_family = t.fonts.mono;
 			font_size = points screen.scale 12;
-			color = rgb t.palette.off;
+			color = rgb t.palette.muted;
 			position = at screen.scale 0 40;
 			halign = "center";
 			valign = "bottom";

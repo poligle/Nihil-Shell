@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Widgets
 import qs.theme
 import qs.config
 import qs.services
@@ -20,7 +21,7 @@ Flickable {
         spacing: 16
 
         Heading {
-            title: Lang.cfgWallpaper
+            title: Lang.cfgLook
         }
 
         Flow {
@@ -39,20 +40,28 @@ Flickable {
                     spacing: 8
 
                     Surface {
+                        id: thumb
                         width: 208
                         height: 132
-                        radius: 12
+                        radius: Tokens.radiusCard
                         color: Tokens.surface
                         border.width: card.chosen ? 2 : 1
                         border.color: card.chosen ? Tokens.ink : (cardArea.containsMouse ? Tokens.muted : Tokens.line)
 
-                        Image {
+                        // The picture within the card's curve, as in the wallpapers' drawer.
+                        ClippingRectangle {
                             anchors.fill: parent
                             anchors.margins: 3
-                            source: "file://" + Config.wallpaperDir + "/" + card.modelData + "/" + Config.primaryOutput + ".png"
-                            sourceSize.width: 416
-                            fillMode: Image.PreserveAspectCrop
-                            asynchronous: true
+                            radius: thumb.radius - 3
+                            color: "transparent"
+
+                            Image {
+                                anchors.fill: parent
+                                source: "file://" + Config.wallpaperDir + "/" + card.modelData + "/" + Config.primaryOutput + ".png"
+                                sourceSize.width: 416
+                                fillMode: Image.PreserveAspectCrop
+                                asynchronous: true
+                            }
                         }
 
                         MouseArea {

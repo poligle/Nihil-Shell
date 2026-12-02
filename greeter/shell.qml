@@ -313,14 +313,14 @@ ShellRoot {
                     y: parent.height / 2 - 72 - height / 2
                     text: root.dateText(clock.date)
                     color: Tokens.dim
-                    font.pixelSize: 16
+                    font.pixelSize: Tokens.textLarge
                 }
 
                 Txt {
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: parent.height / 2 - height / 2
                     text: root.person.greeting !== "" ? Lang.welHello.arg(root.person.greeting) : Lang.welHelloAnon
-                    font.pixelSize: 17
+                    font.pixelSize: Tokens.textLarge
                 }
 
                 Surface {
@@ -350,9 +350,10 @@ ShellRoot {
                         text: input.text
                         color: Tokens.ink
                         font.family: Tokens.fontMono
-                        font.pixelSize: 14
+                        font.pixelSize: Tokens.textSmall
                     }
 
+                    // Spaced as hyprlock spaces its dots, 0.71 of one.
                     Row {
                         anchors.centerIn: parent
                         spacing: 7
@@ -374,7 +375,7 @@ ShellRoot {
                         anchors.centerIn: parent
                         visible: input.text.length === 0
                         text: Lang.password
-                        font.pixelSize: 13
+                        font.pixelSize: Tokens.textSmall
                     }
 
                     MouseArea {
@@ -389,7 +390,6 @@ ShellRoot {
                     y: parent.height / 2 + 110 - height / 2
                     text: root.note
                     wrong: root.wrong && root.note !== ""
-                    font.pixelSize: 12
                 }
 
                 Label {
@@ -398,7 +398,7 @@ ShellRoot {
                     visible: Config.users.length > 1
                     text: root.person.name
                     color: nextUser.containsMouse ? Tokens.ink : Tokens.dim
-                    font.pixelSize: 12
+                    font.pixelSize: Tokens.textCaption
 
                     MouseArea {
                         id: nextUser
@@ -461,7 +461,7 @@ ShellRoot {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: action.label
                                 color: action.armed || area.containsMouse ? Tokens.ink : Tokens.muted
-                                font.pixelSize: 12
+                                font.pixelSize: Tokens.textCaption
 
                                 Behavior on color { ColorAnimation { duration: Tokens.animFast } }
                             }
@@ -499,9 +499,8 @@ ShellRoot {
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: 40
                     text: Tokens.motto
-                    color: Tokens.off
                     font.italic: true
-                    font.pixelSize: 12
+                    font.pixelSize: Tokens.textCaption
                 }
             }
         }

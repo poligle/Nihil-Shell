@@ -1252,9 +1252,10 @@ def pair_uri(name, port, hosts, code, pin, ble=None):
 
 def ble_uuid(pin):
     """The UUID this computer announces itself by over Bluetooth: from its pin, so a phone paired
-    before Bluetooth came knows it without pairing again, and anyone else learns only that some
-    computer is near. A version 8 UUID (RFC 9562): the first 16 bytes of SHA-256 over
-    "nihil-deck ble", a zero byte and the pin, with the version and variant bits set."""
+    before Bluetooth came knows it without pairing again. It's the same while the pin is, so
+    whoever has seen it once knows the computer again; only the address it goes out from
+    changes. A version 8 UUID (RFC 9562): the first 16 bytes of SHA-256 over "nihil-deck ble",
+    a zero byte and the pin, with the version and variant bits set."""
     raw = bytearray(hashlib.sha256(b"nihil-deck ble\0" + pin.encode()).digest()[:16])
     raw[6] = (raw[6] & 0x0F) | 0x80
     raw[8] = (raw[8] & 0x3F) | 0x80
