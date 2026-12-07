@@ -157,7 +157,7 @@ for. Preferences, Devices marks a device whose last request came over Bluetooth.
 
 HTTPS, HTTP/1.1, JSON in and out (`Content-Type: application/json`, a body of 4 KB at
 most; Vector's are the exception), read only once the token says who sends it. Connections
-may be kept open; the computer closes them after 15 s idle, and after an answer that ends
+may be kept open; the computer closes them after 10 s idle, and after an answer that ends
 one (a `401`, a `429`, a body too big), which then says `Connection: close`. It holds 32 at
 once, from every phone together: one more is closed before its handshake.
 
@@ -352,7 +352,8 @@ A status and `{ "error": "…" }`:
 | 400 | `body`, `action`, `invalid` | A request it does not take |
 | 401 | `unpaired` | The token is not known (forgotten in Preferences, or not seen in 90 days): drop it, offer to pair again |
 | 403 | `wrong` | A code that doesn't pair (wrong, run out or used): show the QR again |
-| 404 | `path`, `unknown`, `icon`, `vector` | No such path, app, icon or thing in Vector |
+| 403 | `declined` | Pairing was not allowed, or not answered within 8 seconds, and its code is spent: say so, and pair again with a new one |
+| 404 | `path`, `unknown`, `icon`, `cover`, `vector` | No such path, app, icon, cover or thing in Vector |
 | 409 | `busy` | This device is already sending something to Vector |
 | 413 | `big` | More than Vector takes, 100 MB |
 | 429 | `wait` | Ten failures (a token, a code) from that address in a minute, or thirty wrong codes from anyone: wait one. With IPv6, an address counts with the rest of its /64, which one device can take any of |
