@@ -96,6 +96,7 @@ ACTIONS = {
     "volume": ("up", "down", "mute"),
     "caffeine": ("on", "off", "toggle"),
     "night": ("on", "off", "toggle"),
+    "dnd": ("on", "off", "toggle"),
 }
 
 
@@ -629,7 +630,7 @@ class Session:
             return {}
         if not isinstance(found, dict):
             return {}
-        return {key: found[key] for key in ("caffeine", "night") if isinstance(found.get(key), bool)}
+        return {key: found[key] for key in ("caffeine", "night", "dnd") if isinstance(found.get(key), bool)}
 
     def switch(self, kind, action):
         if self.ipc(kind, action) is None:
@@ -1979,12 +1980,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 result = "invalid"
             status = {"ok": 200, "unknown": 404, "invalid": 400, "shell": 503}[result]
             self.reply(status, {"ok": True} if result == "ok" else {"error": result})
-        elif method == "POST" and path in ("/v1/media", "/v1/volume", "/v1/caffeine", "/v1/night"):
+        elif method == "POST" and path in ("/v1/media", "/v1/volume", "/v1/caffeine", "/v1/night", "/v1/dnd"):
             kind = path[len("/v1/"):]
             action = body.get("action")
             if action not in ACTIONS[kind]:
                 self.reply(400, {"error": "action"})
-            elif kind in ("caffeine", "night"):
+            elif kind in ("caffeine", "night", "dnd"):
                 on = session.switch(kind, action)
                 if on is None:
                     self.reply(503, {"error": "shell"})

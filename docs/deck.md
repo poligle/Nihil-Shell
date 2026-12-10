@@ -356,9 +356,10 @@ nihil-deck vector status
 Copy, save, open and clear take what came out of `in/`. What a password manager copies
 (`x-kde-passwordManagerHint`) is not sent.
 
-### `POST /v1/caffeine`, `POST /v1/night`
+### `POST /v1/caffeine`, `POST /v1/night`, `POST /v1/dnd`
 
-Caffeine (the screen stays awake) and night light, as the quick settings turn them:
+Caffeine (the screen stays awake), night light and Do not disturb, as the quick settings turn
+them:
 
 ```json
 { "action": "toggle" }
@@ -373,9 +374,9 @@ Caffeine (the screen stays awake) and night light, as the quick settings turn th
 ### `GET /v1/state`
 
 What plays and the volume, for the deck to show (each `null` when there is none), and
-whether caffeine and night light are on (left out when the shell doesn't say); `ble`, as in
-`POST /v1/pair`, when the computer is on Bluetooth. `?ble=2`: the device looks for the rotating
-UUID.
+whether caffeine, night light and Do not disturb are on (left out when the shell doesn't say);
+`ble`, as in `POST /v1/pair`, when the computer is on Bluetooth. `?ble=2`: the device looks for
+the rotating UUID.
 
 ```json
 {
@@ -383,6 +384,7 @@ UUID.
   "volume": { "level": 45, "muted": false },
   "caffeine": false,
   "night": true,
+  "dnd": false,
   "ble": { "psm": 129, "key": "…43 characters…", "epoch": 900 }
 }
 ```
