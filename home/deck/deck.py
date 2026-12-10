@@ -69,6 +69,7 @@ NAME_BYTES = 240                # a file's name: Linux takes 255, and « (2)» n
 SNIFF = 4096                    # the bytes a file is told by
 CHUNK = 64 * 1024
 COVER_MAX = 4 * 1024 * 1024
+PROBE_MAX = 1024 * 1024        # the bytes a throughput test sends or asks for
 CARDS_MAX = 1000
 AHEAD = 86_400_000          # how far ahead of this clock a stamp may be, in ms: a day
 FAIL_WINDOW = 60
@@ -1819,6 +1820,43 @@ class Handler(http.server.BaseHTTPRequestHandler):
         deck.session.ipc("vector", "received")
         self.reply(200, vector_item(item))
 
+    def probe_out(self):
+        try:
+            size = int(urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("bytes", ["0"])[0])
+        except ValueError:
+            size = -1
+        if size < 0:
+            self.reply(400, {"error": "invalid"})
+            return
+        size = min(size, PROBE_MAX)
+        self.send_response(200)
+        self.send_header("Content-Type", "application/octet-stream")
+        self.send_header("Content-Length", str(size))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        zeros = memoryview(bytes(min(CHUNK, size)))
+        while size:
+            self.wfile.write(zeros[:min(CHUNK, size)])
+            size -= min(CHUNK, size)
+
+    def probe_in(self):
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = -1
+        if length < 0 or length > PROBE_MAX:
+            self.close_connection = True
+            self.reply(413 if length > PROBE_MAX else 400, {"error": "big" if length > PROBE_MAX else "body"})
+            return
+        left = length
+        while left:
+            chunk = self.rfile.read(min(CHUNK, left))
+            if not chunk:
+                self.close_connection = True
+                return
+            left -= len(chunk)
+        self.reply(200, {"bytes": length})
+
     def route(self, method):
         deck = self.server.deck
         address = origin(self.client_address[0])
@@ -1850,7 +1888,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         body = {}
         if method == "POST" and path == "/v1/vector":
             self.close_connection = True
-        elif method == "POST":
+        elif method == "POST" and path != "/v1/probe":
             body = self.body(path)
             if body is None:
                 return
@@ -2032,6 +2070,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 self.reply(503, {"error": "lock"})
         elif method == "GET" and path == "/v1/trackpad":
             self.trackpad(deck, device)
+        elif method == "GET" and path == "/v1/probe":
+            self.probe_out()
+        elif method == "POST" and path == "/v1/probe":
+            self.probe_in()
         elif method == "POST" and path == "/v1/unpair":
             deck.devices.forget(device["id"], rekey=False)
             self.reply(200, {"ok": True})

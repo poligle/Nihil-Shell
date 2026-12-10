@@ -531,6 +531,39 @@ class ServerTest(Served):
         self.assertNotEqual(newer["id"], item["id"])
         self.assertEqual(sorted(os.listdir(self.deck.vector.slot("out"))), [".item.json", "note"])
 
+    def test_probe_measures_both_ways(self):
+        self.assertEqual(self.phone.request("GET", "/v1/probe?bytes=10"), (401, {"error": "unpaired"}))
+        self.pair()
+        status, data = self.phone.request("GET", "/v1/probe?bytes=300000")
+        self.assertEqual((status, data), (200, bytes(300000)))
+        self.assertEqual(self.phone.last.getheader("Cache-Control"), "no-store")
+        self.assertEqual(self.phone.request("GET", "/v1/probe"), (200, b""))
+        self.assertEqual(len(self.phone.request("GET", "/v1/probe?bytes=99999999")[1]), deck.PROBE_MAX)
+        for wrong in ("-1", "lots"):
+            self.assertEqual(self.phone.request("GET", "/v1/probe?bytes=" + wrong), (400, {"error": "invalid"}))
+        self.assertEqual(self.phone.send("/v1/probe", bytes(200000), {}), (200, {"bytes": 200000}))
+        self.addCleanup(setattr, deck, "PROBE_MAX", deck.PROBE_MAX)
+        deck.PROBE_MAX = 10
+        self.assertEqual(self.phone.send("/v1/probe", b"x" * 11, {}), (413, {"error": "big"}))
+
+    def test_probe_keeps_the_connection(self):
+        # Measured warm: the probe leaves the connection open for the next request.
+        self.pair()
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+        connection = http.client.HTTPSConnection("127.0.0.1", self.deck.port, context=context, timeout=10)
+        self.addCleanup(connection.close)
+        headers = {"Authorization": "Bearer " + self.phone.token}
+        connection.request("POST", "/v1/probe", body=bytes(5000), headers=headers)
+        self.assertEqual(json.loads(connection.getresponse().read()), {"bytes": 5000})
+        sock = connection.sock
+        connection.request("GET", "/v1/probe?bytes=5000", headers=headers)
+        self.assertEqual(connection.getresponse().read(), bytes(5000))
+        connection.request("GET", "/v1/hello")
+        self.assertEqual(json.loads(connection.getresponse().read()), {"deck": deck.API})
+        self.assertIs(connection.sock, sock)
+
     def test_vector_from_the_phone(self):
         self.pair()
         video = b"\x00\x00\x00\x18ftypmp42" + os.urandom(300000 - 12)

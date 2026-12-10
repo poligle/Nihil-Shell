@@ -198,7 +198,7 @@ for. Preferences, Devices marks a device whose last request came over Bluetooth.
 ## Requests
 
 HTTPS, HTTP/1.1, JSON in and out (`Content-Type: application/json`, a body of 4 KB at
-most; Vector's are the exception), read only once the token says who sends it. Connections
+most; Vector's and the probe's are the exceptions), read only once the token says who sends it. Connections
 may be kept open; the computer closes them after 10 s idle, and after an answer that ends
 one (a `401`, a `429`, a body too big), which then says `Connection: close`. It holds 32 at
 once, from every phone together: one more is closed before its handshake.
@@ -389,6 +389,14 @@ the rotating UUID.
 }
 ```
 
+### `GET /v1/probe?bytes={n}`, `POST /v1/probe`
+
+For a device's network test, to measure how fast a way to the computer is. `GET` answers with
+`n` zero bytes (`application/octet-stream`), 1 MB at most, whatever more it asks for; `POST`
+reads a body of up to 1 MB and throws it away, `{ "bytes": 262144 }`. The connection stays
+open after both. `400` `invalid` for an `n` that isn't a number, `413` `big` for a body past
+1 MB.
+
 ### `POST /v1/unpair`
 
 The phone forgets itself: its token stops working. `{ "ok": true }`.
@@ -405,7 +413,7 @@ A status and `{ "error": "…" }`:
 | 403 | `declined` | Pairing was not allowed, or not answered within 8 seconds, and its code is spent: say so, and pair again with a new one |
 | 404 | `path`, `unknown`, `icon`, `cover`, `vector` | No such path, app, icon, cover or thing in Vector |
 | 409 | `busy` | This device is already sending something to Vector |
-| 413 | `big` | More than Vector takes, 100 MB |
+| 413 | `big` | More than Vector takes, 100 MB, or the probe, 1 MB |
 | 429 | `wait` | Ten failures (a token, a code) from that address in a minute, or thirty wrong codes from anyone: wait one. With IPv6, an address counts with the rest of its /64, which one device can take any of |
 | 507 | `full` | The computer's disk has no room for it |
 | 503 | `shell`, `volume`, `lock`, `trackpad`, `vector` | The shell (or the sound, the lock, the trackpad, Vector) is not answering |
@@ -416,7 +424,9 @@ A status and `{ "error": "…" }`:
 - The token is a password: keep it encrypted (Android Keystore), never in logs.
 - No pin, no request: a certificate that doesn't match is not the computer.
 - A `401` means the computer forgot the phone: forget the token too.
-- Several computers can be paired, each with its own name, pin and token.
+- A device is the deck of one computer at a time. Once it pairs with another (or again with
+  the same one), it sends `POST /v1/unpair` with the old token to the one before, when that
+  one answers, and forgets it.
 
 ## The cover
 
@@ -497,8 +507,9 @@ apart, so with the deck on, a program run as the user is trusted as far as the u
 ## The watch
 
 A watch has no camera for the QR. [NIHIL for Wear OS](https://github.com/poligle/Nihil-Wear)
-takes the same invitation from `nihil-deck pair --json`, handed to it by adb (its
-`tools/watch invite`), and pairs with `POST /v1/pair` as the phone does: to this
-computer it is one more device, listed and forgotten as a phone is. It reaches the
-computer over the phone's Bluetooth when that gets here, over Wi-Fi asked for when it
-doesn't.
+takes the same invitation from `nihil-deck pair --json`, handed to it by adb (`nihil watch`,
+or `tools/watch invite` in a checkout of the watch's repository), and pairs with
+`POST /v1/pair` as the phone does, over the network or over Bluetooth straight to this
+computer: to this computer it is one more device, listed and forgotten as a phone is. It
+reaches the computer over its default network, usually the phone's Bluetooth, then over
+Bluetooth straight to it, then over Wi-Fi asked for.
