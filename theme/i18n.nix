@@ -527,6 +527,8 @@
 		cfgClipboardWipe = "Olvidar";
 		updBehind = "%1 commits nuevos en GitHub";
 		updBehindOne = "Un commit nuevo en GitHub";
+		updBehindSome = "Hay commits nuevos en GitHub";
+		updDiverged = "La rama de GitHub se ha reescrito";
 		updCurrent = "NIHIL al día, en %1";
 		updOffline = "Sin conexión con GitHub";
 		updUnknown = "Este NIHIL no viene de GitHub";
@@ -1385,6 +1387,8 @@
 		cfgClipboardWipe = "Forget";
 		updBehind = "%1 new commits on GitHub";
 		updBehindOne = "One new commit on GitHub";
+		updBehindSome = "New commits on GitHub";
+		updDiverged = "GitHub's branch has been rewritten";
 		updCurrent = "NIHIL is up to date, at %1";
 		updOffline = "GitHub can't be reached";
 		updUnknown = "This NIHIL doesn't come from GitHub";
