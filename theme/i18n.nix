@@ -632,7 +632,6 @@
 		weatherStorm = "Tormenta";
 		widgetSystemTemp = "Temp.";
 		widgetSystemDisk = "Disco";
-		widgetCalendarNone = "Tus calendarios van en Preferencias, Aspecto";
 		calNow = "Ahora";
 		calToday = "Hoy";
 		calTomorrow = "Mañana";
@@ -1492,7 +1491,6 @@
 		weatherStorm = "Thunderstorm";
 		widgetSystemTemp = "Temp";
 		widgetSystemDisk = "Disk";
-		widgetCalendarNone = "Your calendars go in Preferences, Appearance";
 		calNow = "Now";
 		calToday = "Today";
 		calTomorrow = "Tomorrow";

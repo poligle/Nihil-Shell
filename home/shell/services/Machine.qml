@@ -17,6 +17,8 @@ Singleton {
 
     property bool shown: false
     property string page: "you"
+    // A part of the page to bring into view, for the page to take: "calendars", in Appearance.
+    property string section: ""
     property bool welcoming: false
     property string screen: ""
 
@@ -210,6 +212,11 @@ Singleton {
         root.shown = true;
         if (root.timeZones.length === 0 && !zones.running)
             zones.running = true;
+    }
+
+    function showCalendars(): void {
+        root.section = "calendars";
+        root.show("look", false);
     }
 
     function hide(): void {

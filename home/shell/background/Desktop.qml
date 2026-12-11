@@ -593,7 +593,8 @@ Scope {
                 id: calendarCard
                 widget: "calendar"
                 free: true
-                least: Qt.size(280, calendarCard.listTop + 36)
+                // A row of text at the least, or the key that adds a calendar when there is none.
+                least: Qt.size(280, calendarCard.listTop + (Calendar.any ? 36 : 56))
 
                 readonly property date now: clock.date
                 readonly property int year: calendarCard.now.getFullYear()
@@ -688,9 +689,9 @@ Scope {
                     }
                 }
 
-                // What comes next, a row each, or where the calendars go; below, what room is left.
-                // Each row keeps its room with nothing in it, so the card is as tall with nothing
-                // coming as with three.
+                // What comes next, a row each, or the key that adds a calendar; below, what room is
+                // left. Each row keeps its room with nothing in it, so the card is as tall with
+                // nothing coming as with three.
                 Item {
                     id: agenda
                     Layout.fillWidth: true
@@ -745,11 +746,17 @@ Scope {
 
                         Txt {
                             Layout.fillWidth: true
-                            visible: calendarCard.next.length === 0
-                            text: Calendar.any ? Lang.calNothing : Lang.widgetCalendarNone
+                            visible: Calendar.any && calendarCard.next.length === 0
+                            text: Lang.calNothing
                             color: Tokens.muted
                             font.pixelSize: Tokens.textCaption
                             wrapMode: Text.WordWrap
+                        }
+
+                        KeyButton {
+                            visible: Calendar.loaded && !Calendar.any
+                            text: Lang.cfgCalendarAdd
+                            onClicked: Machine.showCalendars()
                         }
 
                         Alert {

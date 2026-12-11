@@ -11,9 +11,33 @@ Flickable {
 
     readonly property string current: Machine.wallpaper !== "" ? Machine.wallpaper : Machine.get("wallpaper", "night")
 
+    // Opened at the calendars, the last thing in it: kept at the end as it comes in, until it's
+    // scrolled by hand, with the address ready.
+    property bool following: false
+
+    function reveal(): void {
+        if (Machine.section !== "calendars")
+            return;
+        Machine.section = "";
+        page.following = true;
+        page.toEnd();
+        address.grab();
+    }
+
+    function toEnd(): void { page.contentY = Math.max(0, page.contentHeight - page.height); }
+
     contentHeight: column.implicitHeight + 24
     clip: true
     boundsBehavior: Flickable.StopAtBounds
+    onContentHeightChanged: if (page.following) page.toEnd()
+    onHeightChanged: if (page.following) page.toEnd()
+    onMovementStarted: page.following = false
+    Component.onCompleted: page.reveal()
+
+    Connections {
+        target: Machine
+        function onSectionChanged(): void { page.reveal(); }
+    }
 
     ColumnLayout {
         id: column
