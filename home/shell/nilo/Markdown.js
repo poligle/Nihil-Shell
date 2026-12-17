@@ -29,8 +29,9 @@ function dedent(line, indent) {
     return line.slice(i);
 }
 
-// An address, with the parentheses it has in pairs: …/wiki/Nix_(package_manager) whole.
-const ADDRESS = "https?:\\/\\/(?:[^\\s<()]|\\([^\\s<()]*\\))+";
+// An address, with the parentheses it has in pairs: …/wiki/Nix_(package_manager) whole. It stops at
+// the marks that stand for code and links set aside, so `code` right after one stays outside its href.
+const ADDRESS = "https?:\\/\\/(?:[^\\s<()\\u0001\\u0002]|\\([^\\s<()\\u0001\\u0002]*\\))+";
 
 function emphasis(text) {
     return text.replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>")
@@ -44,8 +45,10 @@ function sized(s, times, least) {
     return Math.max(least, Math.round((s.size || 15) * times));
 }
 
-// Code and links are set aside before the emphasis, so an address's _ or * stay as they are.
+// Code and links are set aside before the emphasis, so an address's _ or * stay as they are. The
+// marks they leave are taken out of the text first, so none can be typed to bring one back elsewhere.
 function inline(text, s) {
+    text = text.replace(/[\u0001\u0002]/g, "");
     const codes = [];
     const links = [];
     const aside = (list, mark, value) => { list.push(value); return mark + (list.length - 1) + mark; };

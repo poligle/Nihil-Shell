@@ -20,6 +20,18 @@ test("nor can a bare one", () => {
     assert.ok(!/onclick="/.test(out));
 });
 
+test("code right after an address stays outside its href", () => {
+    const out = M.html("See https://example.com/`a`b now", voices);
+    assert.deepStrictEqual(hrefs(out), ["https://example.com/"]);
+    assert.ok(out.includes(">a</span>b now"));
+});
+
+test("the marks for what is set aside can't be typed", () => {
+    const out = M.html("x `y` and \u00010\u0001 and \u00020\u0002", voices);
+    assert.strictEqual((out.match(/<span/g) || []).length, 1);
+    assert.ok(!/[\u0001\u0002]/.test(out));
+});
+
 test("quotes in the text still read as quotes", () => {
     assert.ok(M.html(`He said "hi" and it's fine`, voices).includes("He said &quot;hi&quot; and it&#39;s fine"));
 });
