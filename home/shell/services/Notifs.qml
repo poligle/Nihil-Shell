@@ -185,4 +185,13 @@ Singleton {
         function hide(): void { root.hidePopups(); }
         function toggleDnd(): void { root.dnd = !root.dnd; }
     }
+
+    IpcHandler {
+        target: "dnd"
+
+        function toggle(): void { root.dnd = !root.dnd; }
+        function on(): void { root.dnd = true; }
+        function off(): void { root.dnd = false; }
+        function status(): string { return root.dnd ? "on" : "off"; }
+    }
 }

@@ -41,7 +41,7 @@ Singleton {
     IpcHandler {
         target: "toggles"
 
-        function state(): string { return JSON.stringify({ caffeine: Caffeine.on, night: root.night }); }
+        function state(): string { return JSON.stringify({ caffeine: Caffeine.on, night: root.night, dnd: Notifs.dnd }); }
     }
 
     // The level, and «on» on a line of its own; a file from before has only the level.

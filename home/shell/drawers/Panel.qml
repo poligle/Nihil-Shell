@@ -434,7 +434,7 @@ Item {
                 spacing: 6
 
                 Repeater {
-                    model: Updates.state === "behind" ? Updates.commits.slice(0, 6) : []
+                    model: Updates.newer ? Updates.commits.slice(0, 6) : []
 
                     RowLayout {
                         id: commit
@@ -456,7 +456,7 @@ Item {
                 }
 
                 Label {
-                    visible: Updates.state === "behind" && Updates.behind > 6
+                    visible: Updates.newer && Updates.behind > 6
                     text: Lang.updMore.arg(Updates.behind - 6)
                 }
 
@@ -535,7 +535,7 @@ Item {
                 onClicked: root.toggleSection("update")
 
                 Rectangle {
-                    visible: Updates.state === "behind" && !updateButton.filled
+                    visible: Updates.newer && !updateButton.filled
                     anchors.top: parent.top
                     anchors.right: parent.right
                     width: 9
