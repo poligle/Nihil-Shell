@@ -978,9 +978,17 @@ class ServerTest(Served):
         self.deck.uploading.clear()
         deck.VECTOR_SPARE = shutil.disk_usage(self.folder).total
         self.assertEqual(self.phone.send("/v1/vector", b"x", {"Content-Type": "text/plain"}), (507, {"error": "full"}))
+        self.assertEqual(self.idle(), set())
         deck.VECTOR_SPARE = 0
         self.assertEqual(self.phone.send("/v1/vector", b"x", {"Content-Type": "text/plain"})[0], 200)
-        self.assertEqual(self.deck.uploading, set())
+        self.assertEqual(self.idle(), set())
+
+    def idle(self, seconds=5):
+        """Who is still sending to Vector once it empties, or after [seconds]: the request's thread lets go after its answer."""
+        end = time.monotonic() + seconds
+        while self.deck.uploading and time.monotonic() < end:
+            time.sleep(0.01)
+        return set(self.deck.uploading)
 
     def test_a_notifications_body_as_written(self):
         self.deck.session.notify("A <b>title</b>", "Forget <img src=x> & go")
